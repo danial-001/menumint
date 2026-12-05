@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MenuMint brand board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=block" rel="stylesheet">
+<style>
+  :root{
+    --espresso:#2E211A; --mocha:#75573F; --cream:#FBF6EE; --paper:#FFFFFF; --oat2:#E3DACB; --oat4:#9A8873;
+    --mint50:#E3F4EC; --mint5:#1F9E78; --mint7:#157A5C; --mint9:#0F5E45; --foam:#8FD9BD;
+    --saf50:#FCEFD6; --saf8:#7A4E00; --tom50:#FBE7E2; --tom7:#B33A26; --tom8:#A33A26;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{width:1600px;background:var(--cream);font-family:Geist,system-ui,sans-serif;color:var(--espresso);padding:64px 72px;font-variant-numeric:tabular-nums}
+  .f{font-family:Fraunces,Georgia,serif}
+  .m{font-family:"Geist Mono",ui-monospace,monospace}
+  .eyebrow{font-size:13px;font-weight:600;letter-spacing:1.6px;text-transform:uppercase;color:var(--mocha)}
+  .grid{display:grid;gap:24px}
+  .card{background:var(--paper);border:1px solid var(--oat2);border-radius:16px;padding:28px}
+  h2{font-family:Fraunces,serif;font-weight:600;font-size:26px;margin:6px 0 18px}
+
+  header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:36px}
+  header h1{font-family:Fraunces,serif;font-weight:600;font-size:54px;letter-spacing:-.5px;line-height:1}
+  header p{font-size:19px;color:var(--mocha);margin-top:10px}
+  .pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--oat4);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600}
+
+  /* logo row */
+  .logos{grid-template-columns:1.2fr 1.2fr .8fr;margin-bottom:24px}
+  .lockup{display:flex;align-items:center;gap:16px}
+  .word{font-family:Fraunces,serif;font-weight:600;font-size:44px;letter-spacing:-.5px}
+  .logo-light{background:var(--cream);border:1px dashed var(--oat4);border-radius:14px;height:150px;display:grid;place-items:center;margin-bottom:14px}
+  .logo-dark{background:var(--espresso);border-radius:14px;height:150px;display:grid;place-items:center;margin-bottom:14px}
+  .note{font-size:14px;color:var(--mocha);line-height:1.5}
+  .marks{display:flex;gap:18px;align-items:flex-end;height:150px;justify-content:center;background:var(--cream);border-radius:14px;margin-bottom:14px}
+
+  /* palette */
+  .palette{grid-template-columns:repeat(8,1fr);gap:14px}
+  .sw{border-radius:14px;overflow:hidden;border:1px solid var(--oat2);background:var(--paper)}
+  .sw .c{height:96px;display:flex;align-items:flex-end;padding:10px 12px;font-weight:600;font-size:15px}
+  .sw .i{padding:10px 12px 12px;font-size:13px;line-height:1.45}
+  .sw .i b{display:block;font-size:14px}
+  .sw .i .m{color:var(--mocha)}
+  .ratio{display:inline-block;margin-top:6px;font-size:12px;font-weight:600;border-radius:6px;padding:2px 7px;background:var(--mint50);color:var(--mint9)}
+  .ratio.no{background:var(--saf50);color:var(--saf8)}
+  .bar{display:flex;height:18px;border-radius:999px;overflow:hidden;margin-top:18px}
+  .legend{display:flex;gap:22px;font-size:13px;color:var(--mocha);margin-top:8px}
+
+  /* type */
+  .two{grid-template-columns:1.05fr .95fr;margin-top:24px}
+  .spec{display:grid;grid-template-columns:140px 1fr;gap:12px 20px;align-items:baseline}
+  .spec .lbl{font-size:13px;color:var(--mocha)}
+  .scale{display:flex;gap:18px;align-items:baseline;margin-top:20px;padding-top:18px;border-top:1px solid var(--oat2);color:var(--mocha);font-size:13px}
+
+  /* chips */
+  .chip{display:inline-flex;align-items:center;gap:6px;background:var(--saf50);color:var(--saf8);border-radius:999px;padding:5px 11px 5px 9px;font-size:14px;font-weight:600}
+  .chip.may{background:transparent;border:1.5px dashed var(--saf8)}
+  .chip svg{width:16px;height:16px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .band{display:flex;align-items:center;gap:10px;border-radius:12px;padding:12px 14px;font-size:15px;font-weight:600}
+  .band span.v{margin-left:auto;font-family:"Geist Mono",monospace;font-weight:500}
+  .rule{font-size:14px;color:var(--mocha);line-height:1.5;margin-top:12px}
+
+  /* components */
+  .comp{grid-template-columns:1.25fr .75fr;margin-top:24px}
+  .btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+  .btn{border-radius:10px;padding:11px 18px;font-weight:600;font-size:15px;display:inline-flex;gap:8px;align-items:center}
+  .b1{background:var(--mint7);color:#fff;box-shadow:0 0 0 2px var(--cream),0 0 0 4px var(--mint7)}
+  .b2{border:1.5px solid var(--oat4);background:var(--paper)}
+  .b3{background:var(--tom7);color:#fff}
+  .field{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
+  .input{border:1.5px solid var(--oat4);border-radius:10px;padding:10px 12px;font-weight:400;font-size:15px;background:#fff;display:flex;justify-content:space-between}
+  table{width:100%;border-collapse:collapse;font-size:15px;margin-top:18px}
+  th{text-align:left;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--mocha);padding:8px;border-bottom:1.5px solid var(--oat2)}
+  td{padding:11px 8px;border-bottom:1px solid var(--oat2)}
+  .r{text-align:right}
+  tr.flash td{background:var(--mint50)}
+  .diff{margin-top:18px;border:1.5px solid var(--saf8);background:var(--saf50);border-radius:12px;padding:14px 16px;font-size:15px;color:var(--saf8);line-height:1.5}
+  .phone{width:300px;margin:0 auto;background:#1E1712;border-radius:40px;padding:12px;box-shadow:0 18px 40px rgba(46,33,26,.16)}
+  .scr{background:var(--cream);border-radius:30px;overflow:hidden}
+  .scr .top{background:var(--espresso);color:var(--cream);padding:22px 18px 16px}
+  .scr .top b{font-family:Fraunces,serif;font-size:22px;font-weight:600}
+  .scr .top small{display:block;font-size:12px;color:var(--foam);margin-top:4px}
+  .sec{font-family:Fraunces,serif;font-size:15px;font-weight:600;padding:14px 18px 4px;color:var(--mocha)}
+  .it{padding:10px 18px 12px;border-bottom:1px solid var(--oat2)}
+  .it .row{display:flex;justify-content:space-between;font-family:Fraunces,serif;font-size:18px;font-weight:600}
+  .it .row span:last-child{font-family:Geist,sans-serif;font-size:16px}
+  .it p{font-size:13px;color:var(--mocha);margin:2px 0 7px}
+  .it .chip{font-size:12px;padding:3px 9px 3px 7px}
+  .it .chip svg{width:13px;height:13px}
+  .disc{font-size:12px;color:var(--mocha);padding:12px 18px 16px;line-height:1.45}
+
+  /* voice + series */
+  .three{grid-template-columns:1fr 1fr 1fr;margin-top:24px}
+  .vrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:14px;margin-bottom:10px;line-height:1.4}
+  .do{background:var(--mint50);color:var(--mint9);border-radius:10px;padding:10px 12px}
+  .dont{background:var(--tom50);color:var(--tom8);border-radius:10px;padding:10px 12px;text-decoration:line-through;text-decoration-thickness:1px}
+  ol{padding-left:20px;font-size:15px;line-height:1.55}
+  ol li{margin-bottom:10px}
+  ol b{display:block}
+  .principles li{list-style:none;display:flex;gap:10px;margin-bottom:12px;font-size:15px;line-height:1.45}
+  .principles{padding:0}
+  .dot{flex:none;width:22px;height:22px;border-radius:50%;background:var(--mint7);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;margin-top:1px}
+  footer{margin-top:28px;display:flex;justify-content:space-between;font-size:14px;color:var(--mocha)}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="mark" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="14" fill="#1F9E78"/>
+      <path d="M17 47C14 31 24 17 47 15c2 21-9 33-30 32z" fill="#fff"/>
+      <path d="M19 45L39 24M27 37v-8M33 31h7" stroke="#1F9E78" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+    </symbol>
+    <symbol id="i-milk" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M8 2h8M9 2v2.8a4 4 0 0 1-.7 2.2l-.6 1A4 4 0 0 0 7 10.2V20a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-9.8a4 4 0 0 0-.7-2.2l-.6-1A4 4 0 0 1 15 4.8V2M7 15a6.5 6.5 0 0 1 5 0 6.5 6.5 0 0 0 5 0"/></symbol>
+    <symbol id="i-wheat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 22 16 8"/><path d="M3.5 12.5 5 11l1.5 1.5a3.5 3.5 0 0 1 0 5L5 19l-1.5-1.5a3.5 3.5 0 0 1 0-5Z"/><path d="M7.5 8.5 9 7l1.5 1.5a3.5 3.5 0 0 1 0 5L9 15l-1.5-1.5a3.5 3.5 0 0 1 0-5Z"/><path d="M11.5 4.5 13 3l1.5 1.5a3.5 3.5 0 0 1 0 5L13 11l-1.5-1.5a3.5 3.5 0 0 1 0-5Z"/><path d="M20 2h2v2a4 4 0 0 1-4 4h-2V6a4 4 0 0 1 4-4Z"/><path d="M11.5 17.5 13 19l-1.5 1.5a3.5 3.5 0 0 1-5 0L5 19l1.5-1.5a3.5 3.5 0 0 1 5 0Z"/><path d="M15.5 13.5 17 15l-1.5 1.5a3.5 3.5 0 0 1-5 0L9 15l1.5-1.5a3.5 3.5 0 0 1 5 0Z"/><path d="M19.5 9.5 21 11l-1.5 1.5a3.5 3.5 0 0 1-5 0L13 11l1.5-1.5a3.5 3.5 0 0 1 5 0Z"/></g></symbol>
+    <symbol id="i-nut" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4V2"/><path d="M5 10v4a7 7 0 0 0 5.3 6.8c.4.1.8.3 1.1.6L12 22l.6-.6c.3-.3.7-.5 1.1-.6A7 7 0 0 0 19 14v-4"/><path d="M12 4C8 4 4.5 6 4 8c-.2 1-.9 2-2 3 1.3-.1 2-.3 3-1 .5.9 1 1.4 2 2 1.5-.6 2-1.1 2.5-2 .6 1 1.2 1.4 2.5 2 1.3-.6 1.9-1.1 2.5-2 .6 1 1.2 1.4 2.5 2 1.2-.5 1.7-1 2-2 1 .9 1.7 1.2 3 1-1.3-1-1.8-2-2-3-.5-2-4-4-8-4Z"/></g></symbol>
+    <symbol id="i-egg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 22c6.2 0 7.9-5.6 7.5-10C19.1 7.7 15.5 2 12 2S4.9 7.7 4.5 12c-.4 4.4 1.3 10 7.5 10z"/></symbol>
+    <symbol id="i-fish" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 12c.9-3.5 4.9-6 8.5-6s6.1 2.5 7 6c-.9 3.5-3.4 6-7 6s-7.6-2.5-8.5-6Z"/><path d="M18 12v.5"/><path d="M7 10.7C7 8 5.6 6 2.7 5.5c-1 1.5-1 5 .3 6.5-1.3 1.5-1.3 5-.3 6.5C5.6 18 7 16 7 13.3"/></g></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M22 7l-8.5 8.5-5-5L2 17M16 7h6v6"/></symbol>
+    <symbol id="i-flat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M5 12h14"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M22 17l-8.5-8.5-5 5L2 7M16 17h6v-6"/></symbol>
+  </defs>
+</svg>
+
+<header>
+  <div>
+    <div class="eyebrow">Brand board · v1 draft for approval · 2026-12-05</div>
+    <h1 style="margin-top:12px">Café warmth, ledger precision.</h1>
+    <p>The MenuMint identity: a calm café menu for guests, an exact recipe ledger for the owner.</p>
+  </div>
+  <div style="text-align:right">
+    <div class="pill">Project 04 / 50 · Full-stack SaaS</div>
+    <p style="font-size:14px;margin-top:10px">Source of truth: <span class="m">docs/brand/tokens.json</span></p>
+  </div>
+</header>
+
+<!-- LOGOS -->
+<div class="grid logos">
+  <div class="card">
+    <div class="eyebrow">Primary lockup · light</div>
+    <div class="logo-light" style="margin-top:14px">
+      <div class="lockup"><svg width="64" height="64"><use href="#mark"/></svg><span class="word">Menu<span style="color:var(--mint7)">Mint</span></span></div>
+    </div>
+    <div class="note">Fraunces 600, −1% tracking. "Mint" in mint-700. Clear space = half the tile on every side (dashed). Min 96 px wide.</div>
+  </div>
+  <div class="card">
+    <div class="eyebrow">Primary lockup · dark</div>
+    <div class="logo-dark" style="margin-top:14px">
+      <div class="lockup"><svg width="64" height="64"><use href="#mark"/></svg><span class="word" style="color:var(--cream)">Menu<span style="color:var(--foam)">Mint</span></span></div>
+    </div>
+    <div class="note">On espresso-900 only. "Mint" switches to foam-300 (9.51:1). Never on photos or busy backgrounds.</div>
+  </div>
+  <div class="card">
+    <div class="eyebrow">Mark · leaf in a tile</div>
+    <div class="marks" style="margin-top:14px;padding-bottom:22px">
+      <svg width="72" height="72"><use href="#mark"/></svg>
+      <svg width="44" height="44"><use href="#mark"/></svg>
+      <svg width="28" height="28"><use href="#mark"/></svg>
+      <svg width="20" height="20"><use href="#mark"/></svg>
+    </div>
+    <div class="note">Tile radius 14/64. Minimum 20 px. Favicon, app icon and QR card centre.</div>
+  </div>
+</div>
+
+<!-- PALETTE -->
+<div class="card">
+  <div class="eyebrow">Colour · every ratio computed (WCAG 2.2)</div>
+  <h2>Palette</h2>
+  <div class="grid palette">
+    <div class="sw"><div class="c" style="background:#2E211A;color:#FBF6EE">Espresso 900</div><div class="i"><b>Text, dark bands</b><span class="m">#2E211A</span><br><span class="ratio">14.47 on cream</span></div></div>
+    <div class="sw"><div class="c" style="background:#75573F;color:#fff">Mocha 600</div><div class="i"><b>Secondary text</b><span class="m">#75573F</span><br><span class="ratio">6.12 on cream</span></div></div>
+    <div class="sw"><div class="c" style="background:#FBF6EE;border-bottom:1px solid #E3DACB">Cream 50</div><div class="i"><b>Canvas</b><span class="m">#FBF6EE</span><br><span class="ratio">base</span></div></div>
+    <div class="sw"><div class="c" style="background:#E3DACB">Oat 200 / 400</div><div class="i"><b>Dividers / borders</b><span class="m">#E3DACB · #9A8873</span><br><span class="ratio">3.18 border</span></div></div>
+    <div class="sw"><div class="c" style="background:#1F9E78;color:#fff">Mint 500</div><div class="i"><b>Logo, illustration</b><span class="m">#1F9E78</span><br><span class="ratio no">3.14 · never text</span></div></div>
+    <div class="sw"><div class="c" style="background:#157A5C;color:#fff">Mint 700</div><div class="i"><b>Actions, links, focus</b><span class="m">#157A5C</span><br><span class="ratio">white 5.29</span></div></div>
+    <div class="sw"><div class="c" style="background:#FCEFD6;color:#7A4E00">Saffron</div><div class="i"><b>Allergens, thin margin</b><span class="m">#7A4E00 on #FCEFD6</span><br><span class="ratio">6.33</span></div></div>
+    <div class="sw"><div class="c" style="background:#FBE7E2;color:#A33A26">Tomato</div><div class="i"><b>Errors, low margin</b><span class="m">#A33A26 on #FBE7E2</span><br><span class="ratio">5.53</span></div></div>
+  </div>
+  <div class="bar"><div style="width:70%;background:linear-gradient(90deg,#FBF6EE 0 55%,#fff 55%);border:1px solid #E3DACB;border-right:0;border-radius:999px 0 0 999px"></div><div style="width:20%;background:linear-gradient(90deg,#2E211A 0 60%,#75573F 60%)"></div><div style="width:10%;background:#157A5C"></div></div>
+  <div class="legend"><span>70% cream + paper</span><span>20% espresso + mocha</span><span>10% mint</span><span>· saffron and tomato only when they carry meaning</span></div>
+</div>
+
+<!-- TYPE + SYSTEMS -->
+<div class="grid two">
+  <div class="card">
+    <div class="eyebrow">Typography · all SIL Open Font License, self-hosted</div>
+    <h2>Three families, three jobs</h2>
+    <div class="spec">
+      <div class="lbl">Display · Fraunces<br>500–700</div>
+      <div class="f" style="font-size:40px;font-weight:600;line-height:1.1">Winter menu, warm &amp; exact</div>
+      <div class="lbl">UI · Geist<br>400–700</div>
+      <div style="font-size:18px;line-height:1.5">Recipes, ingredients and margins read like a tidy ledger. Numbers use tabular figures: <b>$0.92 · $4.50 · 79.5%</b></div>
+      <div class="lbl">Data · Geist Mono<br>400–500</div>
+      <div class="m" style="font-size:17px">200 ml · 18 g · $24.0000 / kg · v12 · /m/corner-bean</div>
+    </div>
+    <div class="scale"><span class="f" style="font-size:44px;color:var(--espresso);font-weight:600">Aa</span><span>44 display</span><span class="f" style="font-size:32px;color:var(--espresso);font-weight:600">Aa</span><span>32 h1</span><span style="font-size:22px;color:var(--espresso);font-weight:600">Aa</span><span>22 h2</span><span style="font-size:18px;color:var(--espresso);font-weight:600">Aa</span><span>18 h3</span><span style="font-size:16px;color:var(--espresso)">Aa</span><span>16 body</span><span style="font-size:14px;color:var(--espresso)">Aa</span><span>14 small</span></div>
+  </div>
+  <div class="card">
+    <div class="eyebrow">Signal systems · colour + icon + word, always</div>
+    <h2>Allergen chips &amp; margin bands</h2>
+    <div class="chips">
+      <span class="chip"><svg><use href="#i-milk"/></svg>Milk</span>
+      <span class="chip"><svg><use href="#i-wheat"/></svg>Gluten</span>
+      <span class="chip"><svg><use href="#i-nut"/></svg>Tree nuts</span>
+      <span class="chip"><svg><use href="#i-egg"/></svg>Eggs</span>
+      <span class="chip"><svg><use href="#i-fish"/></svg>Fish</span>
+      <span class="chip may"><svg><use href="#i-nut"/></svg>May contain peanuts</span>
+    </div>
+    <div class="rule">One style for all 14 allergens; the icon and word carry the meaning. Dashed = "May contain" (set by the owner). No allergens → the words "No listed allergens".</div>
+    <div class="grid" style="gap:8px;margin-top:16px">
+      <div class="band" style="background:var(--mint50);color:var(--mint9)"><svg width="18" height="18"><use href="#i-up"/></svg>Healthy<span class="v">≥ 65%</span></div>
+      <div class="band" style="background:var(--saf50);color:var(--saf8)"><svg width="18" height="18"><use href="#i-flat"/></svg>Thin<span class="v">50 – 64.9%</span></div>
+      <div class="band" style="background:var(--tom50);color:var(--tom8)"><svg width="18" height="18"><use href="#i-down"/></svg>Low<span class="v">&lt; 50%</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- COMPONENTS -->
+<div class="grid comp">
+  <div class="card">
+    <div class="eyebrow">Studio components · ledger precision</div>
+    <h2>Buttons, fields, recipe table, change review</h2>
+    <div class="btns">
+      <span class="btn b1">Review &amp; publish</span>
+      <span class="btn b2">Add ingredient</span>
+      <span class="btn b3">Delete recipe</span>
+      <span class="note" style="align-self:center">Focus ring shown on the primary: mint-700, 2 px, offset 2.</span>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px">
+      <label class="field">Ingredient<span class="input">Whole milk</span></label>
+      <label class="field">Pack price<span class="input"><span>$2.40</span><span class="m" style="color:var(--mocha)">per 1 L</span></span></label>
+      <label class="field">Contains<span class="input" style="padding:7px 10px"><span class="chip" style="font-size:13px;padding:2px 9px 2px 7px"><svg width="13" height="13"><use href="#i-milk"/></svg>Milk</span></span></label>
+    </div>
+    <table>
+      <tr><th>Latte · line</th><th class="r">Qty</th><th class="r">Unit cost</th><th class="r">Line cost</th></tr>
+      <tr><td>Espresso beans</td><td class="r m">18 g</td><td class="r m">$24.00 / kg</td><td class="r">$0.43</td></tr>
+      <tr class="flash"><td>Whole milk <span style="font-size:12px;color:var(--mint9);font-weight:600">· price changed</span></td><td class="r m">200 ml</td><td class="r m">$2.40 / L</td><td class="r"><b>$0.48</b></td></tr>
+      <tr><td>Paper cup + lid</td><td class="r m">1 pc</td><td class="r m">$0.09 / pc</td><td class="r">$0.09</td></tr>
+      <tr><td colspan="3"><b>Cost $1.00 · sells $4.50</b></td><td class="r"><span class="band" style="display:inline-flex;padding:4px 10px;background:var(--mint50);color:var(--mint9);font-size:14px"><svg width="15" height="15"><use href="#i-up"/></svg>77.7%</span></td></tr>
+    </table>
+    <div class="diff"><b>Before you publish:</b> Banana bread now contains <b>tree nuts</b>. 4 drinks changed cost after the milk price update. Guests still see version 11.</div>
+  </div>
+  <div class="card" style="background:var(--mint50);border-color:#C5E6D7">
+    <div class="eyebrow" style="color:var(--mint9)">Public menu · café warmth</div>
+    <h2>What guests see</h2>
+    <div class="phone"><div class="scr">
+      <div class="top"><b>Corner Bean Café</b><small>Winter menu · version 12</small></div>
+      <div class="sec">Coffee</div>
+      <div class="it"><div class="row"><span>Latte</span><span>$4.50</span></div><p>Double espresso, steamed whole milk</p><span class="chip"><svg><use href="#i-milk"/></svg>Milk</span></div>
+      <div class="sec">Bakery</div>
+      <div class="it"><div class="row"><span>Banana bread</span><span>$3.80</span></div><p>Toasted, with walnuts</p><span class="chip"><svg><use href="#i-wheat"/></svg>Gluten</span> <span class="chip"><svg><use href="#i-nut"/></svg>Tree nuts</span> <span class="chip"><svg><use href="#i-egg"/></svg>Eggs</span></div>
+      <div class="disc">Allergen labels come from the café's recipes. If you have an allergy, please tell the staff before ordering.</div>
+    </div></div>
+  </div>
+</div>
+
+<!-- VOICE / PRINCIPLES / SERIES -->
+<div class="grid three">
+  <div class="card">
+    <div class="eyebrow">Voice · a calm café manager</div>
+    <h2>Say it plainly</h2>
+    <div class="vrow"><div class="do">Banana bread now contains tree nuts. Review before publishing.</div><div class="dont">Warning! Allergen change detected!!</div></div>
+    <div class="vrow"><div class="do">We can't convert ml to g without a density. Use grams for flour.</div><div class="dont">Error 422: unit mismatch</div></div>
+    <div class="vrow"><div class="do">Milk went up to $2.40 / L. 4 drinks changed cost.</div><div class="dont">Data updated successfully.</div></div>
+  </div>
+  <div class="card">
+    <div class="eyebrow">Design principles</div>
+    <h2>Four rules</h2>
+    <ul class="principles">
+      <li><span class="dot">1</span><span><b>Colour never alone.</b> Every state is colour + icon + word.</span></li>
+      <li><span class="dot">2</span><span><b>Numbers line up.</b> Tabular figures, units always shown, one rounding at display.</span></li>
+      <li><span class="dot">3</span><span><b>Guests first on the menu.</b> 16 px body, works without JavaScript, 320 px to 200% zoom.</span></li>
+      <li><span class="dot">4</span><span><b>Motion explains change.</b> 150–200 ms; changed costs tint briefly. Reduced motion = opacity only.</span></li>
+    </ul>
+  </div>
+  <div class="card" style="background:var(--espresso);color:var(--cream);border:0">
+    <div class="eyebrow" style="color:var(--foam)">New from Project 04 · series standard</div>
+    <h2 style="color:var(--cream)">More consistent than 01–03</h2>
+    <ol>
+      <li><b>Brand approved before code.</b><span style="opacity:.8">LoanShelf was redesigned twice and DropDesk replaced its first look. This board is now a stage gate.</span></li>
+      <li><b>Tokens as code, exact values.</b><span style="opacity:.8">tokens.json generates CSS and Tailwind; a test fails below 4.5:1.</span></li>
+      <li><b>One project frame.</b><span style="opacity:.8">Same README header, "Project NN / 50" marker, docs tree and launch pack.</span></li>
+    </ol>
+  </div>
+</div>
+
+<footer><span>MenuMint · brand board v1 · Danial Wajahat · The 50 Projects Challenge</span><span>Example café, people and prices are illustrative</span></footer>
+
+</body>
+</html>

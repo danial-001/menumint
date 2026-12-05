@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MenuMint tech stack</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=block" rel="stylesheet">
+<style>
+  :root{--espresso:#2E211A;--mocha:#75573F;--cream:#FBF6EE;--oat2:#E3DACB;--oat4:#9A8873;--mint50:#E3F4EC;--mint5:#1F9E78;--mint7:#157A5C;--mint9:#0F5E45;--foam:#8FD9BD;--saf50:#FCEFD6;--saf8:#7A4E00}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{width:1600px;background:var(--cream);font-family:Geist,sans-serif;color:var(--espresso);padding:64px 72px}
+  .f{font-family:Fraunces,serif;font-weight:600}
+  .m{font-family:"Geist Mono",monospace}
+  .eyebrow{font-size:13px;font-weight:600;letter-spacing:1.6px;text-transform:uppercase;color:var(--mocha)}
+  header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:34px}
+  h1{font-family:Fraunces,serif;font-weight:600;font-size:44px;margin-top:10px;line-height:1.05}
+  header p{font-size:19px;color:var(--mocha);margin-top:10px}
+  .pill{white-space:nowrap;border:1px solid var(--oat4);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600}
+  .card{background:#fff;border:1px solid var(--oat2);border-radius:16px;padding:24px}
+  .flow{display:grid;grid-template-columns:1fr 60px 1.25fr 60px 1fr;align-items:stretch;margin-bottom:24px}
+  .arrow{display:grid;place-items:center}
+  .who{font-size:13px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;color:var(--mint7);margin-bottom:6px}
+  h3{font-family:Fraunces,serif;font-weight:600;font-size:24px;margin-bottom:12px}
+  .tech{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .t{background:var(--cream);border:1px solid var(--oat2);border-radius:8px;padding:6px 10px;font-size:14px;font-weight:600}
+  .t.k{background:var(--mint50);border-color:#C5E6D7;color:var(--mint9)}
+  ul{list-style:none;font-size:15px;line-height:1.5;color:var(--espresso)}
+  ul li{padding-left:16px;position:relative;margin-bottom:6px}
+  ul li:before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;background:var(--mint5)}
+  .route{font-family:"Geist Mono",monospace;font-size:13px;color:var(--mocha)}
+  .db{background:var(--espresso);color:var(--cream);border:0}
+  .db .who{color:var(--foam)}
+  .db .t{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);color:var(--cream)}
+  .db .t.k{background:var(--mint7);border-color:var(--mint7);color:#fff}
+  .db ul li:before{background:var(--foam)}
+  .tables{font-family:"Geist Mono",monospace;font-size:13px;line-height:1.7;background:rgba(255,255,255,.06);border-radius:10px;padding:12px 14px;margin-top:12px;color:#EADFCF}
+  .tables b{color:var(--foam);font-weight:500}
+  .adrs{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:24px}
+  .adr .n{display:inline-block;font-family:"Geist Mono",monospace;font-size:13px;background:var(--saf50);color:var(--saf8);border-radius:6px;padding:3px 8px;font-weight:500}
+  .adr h3{margin:12px 0 8px;font-size:22px}
+  .adr p{font-size:15px;line-height:1.55;color:var(--espresso)}
+  .adr .proof{margin-top:12px;font-size:14px;color:var(--mint9);background:var(--mint50);border-radius:10px;padding:10px 12px;line-height:1.45}
+  .bottom{display:grid;grid-template-columns:1.3fr 1fr;gap:24px}
+  .gates{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:6px}
+  .g{background:var(--cream);border-radius:12px;padding:14px;font-size:14px;line-height:1.4}
+  .g b{display:block;font-size:15px;margin-bottom:4px}
+  .pipe{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px;font-size:14px;font-weight:600}
+  .pipe span.s{background:var(--cream);border:1px solid var(--oat2);border-radius:999px;padding:7px 12px}
+  .pipe span.s.c{background:var(--mint50);border-color:#C5E6D7;color:var(--mint9)}
+  .pipe span.s.x{background:var(--saf50);border-color:#EED9AE;color:var(--saf8)}
+  .out{font-size:14px;color:var(--mocha);margin-top:16px;line-height:1.5}
+  footer{margin-top:26px;display:flex;justify-content:space-between;font-size:14px;color:var(--mocha)}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="eyebrow">Tech stack · v1 draft for approval · 2026-12-05</div>
+    <h1>One Next.js app, two audiences, rules kept in Postgres.</h1>
+    <p>The studio edits drafts; guests only ever read an immutable published snapshot.</p>
+  </div>
+  <div class="pill">Project 04 / 50 · Vercel + Neon</div>
+</header>
+
+<div class="flow">
+  <div class="card">
+    <div class="who">Café owner · laptop / tablet</div>
+    <h3>Studio</h3>
+    <ul>
+      <li>Ingredients with pack prices &amp; allergens</li>
+      <li>Split recipe editor + live phone preview</li>
+      <li>Draft-vs-live diff, then Publish</li>
+      <li>QR table cards (SVG / PNG / print)</li>
+    </ul>
+    <div class="route" style="margin-top:10px">/studio · /studio/recipes/[id] · /publish</div>
+  </div>
+  <div class="arrow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#157A5C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+  <div class="card" style="border:2px solid var(--mint7)">
+    <div class="who">Application · Vercel (sin1)</div>
+    <h3>Next.js 16 App Router</h3>
+    <div class="tech">
+      <span class="t k">Next.js 16</span><span class="t k">React 19</span><span class="t k">TypeScript</span>
+      <span class="t">Server Actions</span><span class="t">Zod 4</span><span class="t">decimal.js</span>
+      <span class="t">jose JWT + Argon2id</span><span class="t">Tailwind 4</span><span class="t">Radix</span><span class="t">Lucide</span>
+      <span class="t">qrcode</span><span class="t">fast-check</span>
+    </div>
+    <ul style="margin-top:14px">
+      <li><b>src/domain/</b>: costing, units, allergen rules (pure, fully unit-tested)</li>
+      <li>Public menu = cached server HTML, revalidated on publish, works without JS</li>
+    </ul>
+  </div>
+  <div class="arrow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#157A5C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+  <div class="card db">
+    <div class="who">Data · Neon (Singapore)</div>
+    <h3 style="color:var(--cream)">PostgreSQL 18</h3>
+    <div class="tech"><span class="t k">Drizzle ORM</span><span class="t">drizzle-kit migrations</span><span class="t">numeric(12,4)</span></div>
+    <div class="tables">
+      ingredients · recipes · recipe_lines<br>
+      menus · menu_items · price_history<br>
+      <b>menu_versions</b> ← immutable (trigger)
+    </div>
+  </div>
+</div>
+
+<div class="card" style="margin:-6px 0 24px;display:flex;align-items:center;gap:20px;background:var(--mint50);border-color:#C5E6D7">
+  <div class="who" style="margin:0;color:var(--mint9)">Guests · phone</div>
+  <div style="font-size:17px">Scan the table QR → <span class="m">/m/corner-bean</span> → reads <b>only</b> the live snapshot: dish names, prices, derived allergen chips. Never a draft.</div>
+</div>
+
+<div class="adrs">
+  <div class="card adr">
+    <span class="n">ADR-001</span>
+    <h3>Allergens are derived, never typed</h3>
+    <p>Allergens live on ingredients. A dish's labels are the union over its ingredients and sub-recipes, computed by one recursive SQL query with a cycle guard. The dish editor has no allergen checkboxes.</p>
+    <div class="proof">Test: add walnuts to a sub-recipe → every dish using it gains "Tree nuts".</div>
+  </div>
+  <div class="card adr">
+    <span class="n">ADR-002</span>
+    <h3>Published menus are immutable</h3>
+    <p>Publish writes a JSONB snapshot plus a SHA-256. A Postgres trigger rejects UPDATE and DELETE on published versions, so not even an app bug can change what guests saw.</p>
+    <div class="proof">Test: UPDATE menu_versions … → database raises an error.</div>
+  </div>
+  <div class="card adr">
+    <span class="n">ADR-003</span>
+    <h3>Exact money, explicit units</h3>
+    <p>Prices are <span class="m">numeric(12,4)</span>, quantities in base units (g, ml, pc). kg↔g and L↔ml are exact. ml↔g is refused without a density; the app never guesses.</p>
+    <div class="proof">Test: property-based checks: exact unit round-trips, order-independent totals, one rounding.</div>
+  </div>
+</div>
+
+<div class="bottom">
+  <div class="card">
+    <div class="eyebrow">Quality gates · stricter than projects 01–03</div>
+    <div class="gates" style="margin-top:14px">
+      <div class="g"><b>Unit</b>Vitest: costing, units, allergen union</div>
+      <div class="g"><b>Database</b>Vitest + Postgres: trigger, recursive query</div>
+      <div class="g"><b>End-to-end</b>Playwright: Chromium, WebKit, Firefox (CI)</div>
+      <div class="g"><b>Accessibility</b>axe on every route; 320 px &amp; 200% zoom</div>
+      <div class="g"><b>Brand</b>Token contrast test; screenshots at 5 widths</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="eyebrow">Delivery path</div>
+    <div class="pipe" style="margin-top:14px">
+      <span class="s c">Blueprint (Claude)</span>→<span class="s">Build (Codex)</span>→<span class="s c">Review + polish</span>→<span class="s">GitHub · CI</span>→<span class="s">Vercel + Neon</span>→<span class="s x">LinkedIn · your yes</span>
+    </div>
+    <div class="out">Out of v1: ordering and payments, POS sync, stock counts, nutrition values, multi-language menus, supplier price imports.</div>
+  </div>
+</div>
+
+<footer><span>MenuMint · tech stack v1 · Danial Wajahat · The 50 Projects Challenge</span><span>github.com/danial-001/menumint (private until shipped)</span></footer>
+</body>
+</html>
