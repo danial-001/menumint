@@ -88,7 +88,8 @@ test('a new café goes from empty to a published QR menu', async ({ page }) => {
   await page.getByRole('checkbox', { name: 'Gluten' }).check();
   await expectAccessible(page);
   await page.getByRole('button', { name: 'Add ingredient' }).click();
-  await expect(page.getByText('Saved Sourdough loaf.')).toBeVisible();
+  await expect(page).toHaveURL(/\/studio\/ingredients\?saved=/);
+  await expect(page.getByRole('status').filter({ hasText: 'Saved Sourdough loaf.' })).toBeVisible();
 
   await gotoReady(page, '/studio/recipes/new');
   await page.getByLabel('Name').fill('Toast and butter');
