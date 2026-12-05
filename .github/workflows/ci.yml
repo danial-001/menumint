@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  # Disposable values for the CI Postgres service only.
+  DATABASE_URL: postgresql://menumint:menumint_ci@localhost:5432/menumint
+  TEST_DATABASE_URL: postgresql://menumint:menumint_ci@localhost:5432/menumint_test
+  JWT_SECRET: ci-only-jwt-secret-0123456789abcdef0123456789
+  APP_URL: http://localhost:3150
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env: { POSTGRES_USER: menumint, POSTGRES_PASSWORD: menumint_ci, POSTGRES_DB: menumint }
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U menumint -d menumint" --health-interval 2s --health-timeout 5s --health-retries 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: PGPASSWORD=menumint_ci psql -h localhost -U menumint -d menumint -c "CREATE DATABASE menumint_test"
+      - run: npm run test:int
+      - run: npm run build
+
+  e2e:
+    runs-on: ubuntu-latest
+    needs: check
+    services:
+      postgres:
+        image: postgres:17
+        env: { POSTGRES_USER: menumint, POSTGRES_PASSWORD: menumint_ci, POSTGRES_DB: menumint }
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U menumint -d menumint" --health-interval 2s --health-timeout 5s --health-retries 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm run db:migrate
+      - run: npx playwright install --with-deps chromium webkit firefox
+      - run: npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with: { name: playwright-results, path: test-results, if-no-files-found: ignore }
