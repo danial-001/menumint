@@ -19,7 +19,7 @@ Allergens are never typed on a dish. They're stored on ingredients, and a recurs
 
 Design came first this time: the brand board, colour tokens and contrast checks were approved before any code, and a test now fails if the UI drifts from them.
 
-Built with Next.js 16, PostgreSQL on Neon and Drizzle. Covered by 22 unit tests (including property-based tests on the money maths), 8 tests against a real Postgres (immutable versions, recursion, concurrent publishing) and end-to-end journeys with accessibility checks in Chromium and WebKit.
+Built with Next.js 16, PostgreSQL on Neon and Drizzle. Covered by 22 unit tests (including property-based tests on the money maths), 8 tests against a real Postgres (immutable versions, recursion, concurrent publishing) and end-to-end journeys in Chromium, WebKit and Firefox, with automated accessibility checks.
 
 🔗 Live: https://menumint-danialwajahat.vercel.app
 💻 Source code: https://github.com/danial-001/menumint

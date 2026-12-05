@@ -84,7 +84,7 @@ npm run dev                 # http://localhost:3200
 ```bash
 npm test            # 22 unit tests: costing, units, allergens, diff, brand tokens (fast-check properties)
 npm run test:int    # 8 tests on real Postgres: triggers, recursion, concurrent publish, throttling
-npm run test:e2e    # 5 browser journeys with axe checks, in Chromium and WebKit (plus Firefox in CI)
+npm run test:e2e    # 5 browser journeys with axe checks: Chromium and WebKit locally; Chromium, WebKit and Firefox in CI (15 runs)
 ```
 
 Results and what they cover: [docs/04-qa.md](docs/04-qa.md).
