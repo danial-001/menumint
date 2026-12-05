@@ -2,6 +2,18 @@
 
 The identity, palette, type and component rules are in [`brand/brand-guidelines.md`](brand/brand-guidelines.md), and the exact values are in [`brand/tokens.json`](brand/tokens.json). The approved board is [`brand/menumint-brand-board.png`](brand/menumint-brand-board.png). This file covers what the research added and how each screen is built.
 
+## v3: neutral, product-first (2026-12-05, evening)
+
+Feedback on v2: the dark "roast" look and the separate marketing home page made the product harder to understand, the café example felt niche, and the video leaned on code. v3 answers each point.
+
+- **No marketing site.** `/` is the sign-in / sign-up screen. Left: the form. Right: the problem in one sentence ("Your suppliers raised prices. Your menu didn't notice.") and an animated card that plays the whole story on the example burger: beef +17% → cost $3.11 → $3.41 → margin 70.4% → 67.5% (Watch) → "Charge $11.40" → back to 70.1%. `/start` redirects here.
+- **Neutral, modern look.** Token names are unchanged but their values moved to a zinc scale with one emerald accent (contrast re-verified by `tests/unit/tokens.test.ts`). Geist for everything (Fraunces retired), 8/12 px radii, hairline borders, black primary buttons, light sidebar with a sliding active pill.
+- **An example everyone recognises.** A burger restaurant (Northside Burger Co.) in US dollars with a 70% target margin: six burgers, sides, shakes, a brownie. The story is built into the data: beef mince rose two days ago and four beef dishes fell under target.
+- **Plain words.** "Margin" became *profit*; bands are **Good / Watch / Too low**; "Recipes" is **Dishes** in the nav; "café" is *restaurant*.
+- **Problem → fix on the overview.** An alert names the ingredient, the rise and the dishes it hit; "See the fixes" filters the animated dish cards to *Below target*. Every card shows photo, price, what it costs, what you keep, a margin bar with the target marker, allergens, and, when below target, a suggested price (`suggestedPrice()` in `domain/costing.ts`: cost ÷ (1 − target), rounded up to the next 10 cents). The dish editor has a one-click **Use $11.40** button.
+- **Food photos where they help.** A stock-photo library keyed by dish name (see `docs/brand/photo-credits.md`); tinted icon tiles otherwise. The guest menu shows thumbnails.
+- **Motion with meaning only.** Cards enter with a short stagger, filters animate layout (Motion `layoutId`/`AnimatePresence`), margin bars grow to their value, numbers roll when they change. Reduced motion turns all of it into instant state changes.
+
 ## v2 redesign (2026-12-05, same day)
 
 The first release looked correct but flat: beige cards on beige, a sign-up form as the home page, no movement. v2 keeps every token and rule from v1 and adds a second, darker register plus motion that explains the product.

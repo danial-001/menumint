@@ -13,7 +13,7 @@ export default async function TableCard({ params }: { params: Promise<{ id: stri
   const menu = await getMenu(actor, (await params).id);
   if (!menu) notFound();
   const url = `${env.APP_URL}/m/${menu.slug}`;
-  const svg = await QRCode.toString(url, { type: 'svg', errorCorrectionLevel: 'M', margin: 0, color: { dark: '#2E211A', light: '#FFFFFF' } });
+  const svg = await QRCode.toString(url, { type: 'svg', errorCorrectionLevel: 'M', margin: 0, color: { dark: '#18181B', light: '#FFFFFF' } });
   const card = (
     <div className="flex h-[148mm] w-[105mm] flex-col items-center justify-between bg-cream p-[10mm] text-center [break-inside:avoid]">
       <div>

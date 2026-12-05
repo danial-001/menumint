@@ -3,9 +3,13 @@ import { expectAccessible, expectNoHorizontalScroll, gotoReady, signUp } from '.
 
 test('owner reviews an allergen change, publishes, and guests see it only after publishing', async ({ page }) => {
   await signUp(page);
-  await expect(page.getByRole('heading', { name: 'Corner Bean Café' })).toBeVisible();
-  await expect(page.getByText(/Winter 2026.*2 unpublished changes, 1 about allergens/)).toBeVisible();
-  await expect(page.getByText('Whole milk')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Northside Burger Co.' })).toBeVisible();
+  await expect(page.getByText(/All-day menu has 2 unpublished changes, 1 about allergens/)).toBeVisible();
+  await expect(page.getByText(/Beef mince \(20% fat\) went up 17%/)).toBeVisible();
+  await expect(page.getByText(/4 dishes now earn below your 70% target/)).toBeVisible();
+  // The fix is one tab away: only the dishes under target, each with a suggested price.
+  await page.getByRole('tab', { name: /Below target/ }).click();
+  await expect(page.getByText('Charge $11.40 to reach 70%')).toBeVisible();
   await expectAccessible(page);
 
   // The live menu still shows version 1: banana bread without tree nuts.
@@ -13,8 +17,8 @@ test('owner reviews an allergen change, publishes, and guests see it only after 
   const slug = (await page.getByText(/^\/m\//).first().textContent())!.replace('/m/', '').trim();
   const guest = await page.context().newPage();
   await gotoReady(guest, `/m/${slug}`);
-  const bread = guest.getByRole('listitem').filter({ has: guest.getByRole('heading', { name: 'Banana bread' }) });
-  await expect(bread.getByText('Contains cereals containing gluten, eggs and milk.')).toBeAttached();
+  const brownie = guest.getByRole('listitem').filter({ has: guest.getByRole('heading', { name: 'Chocolate brownie' }) });
+  await expect(brownie.getByText('Contains cereals containing gluten, eggs, milk and soya.')).toBeAttached();
   await expect(guest.getByText(/Version 1 · Updated/)).toBeVisible();
   await expectAccessible(guest);
 
@@ -23,8 +27,8 @@ test('owner reviews an allergen change, publishes, and guests see it only after 
   await expect(page.getByRole('heading', { name: 'What guests will see in version 2' })).toBeVisible();
   const changes = page.locator('main section').first();
   await expect(changes.getByRole('heading', { name: /Allergens/ })).toBeVisible();
-  await expect(changes.getByText('Banana bread now contains Tree nuts')).toBeVisible();
-  await expect(page.getByText('Hot chocolate price changed')).toBeVisible();
+  await expect(changes.getByText('Chocolate brownie now contains Tree nuts')).toBeVisible();
+  await expect(page.getByText('Fresh lemonade price changed')).toBeVisible();
   await expectAccessible(page);
   await page.getByRole('button', { name: 'Publish version 2' }).click();
   await expect(page).toHaveURL(/\/publish$/); // the required checkbox stops a blind publish
@@ -35,12 +39,12 @@ test('owner reviews an allergen change, publishes, and guests see it only after 
   await guest.reload();
   await guest.locator('html[data-hydrated="1"]').waitFor({ state: 'attached' });
   await expect(guest.getByText(/Version 2 · Updated/)).toBeVisible();
-  await expect(bread.getByText('Contains cereals containing gluten, eggs, milk and tree nuts.')).toBeAttached();
+  await expect(brownie.getByText('Contains cereals containing gluten, eggs, milk, tree nuts and soya.')).toBeAttached();
   // Guest filter: hide tree nuts instantly, URL kept in sync.
   await guest.getByText('I avoid…').click();
   await guest.getByRole('checkbox', { name: 'Tree nuts' }).check();
-  await expect(guest.getByText('Hiding 3 dishes with tree nuts.')).toBeVisible();
-  await expect(guest.getByRole('heading', { name: 'Banana bread' })).toHaveCount(0);
+  await expect(guest.getByText('Hiding 1 dish with tree nuts.')).toBeVisible();
+  await expect(guest.getByRole('heading', { name: 'Chocolate brownie' })).toHaveCount(0);
   await expect(guest).toHaveURL(/avoid=tree-nuts/);
   await guest.goto(`/m/${slug}/v/1`);
   await expect(guest.getByText('You’re viewing version 1, an older version of this menu.')).toBeVisible();
@@ -103,7 +107,7 @@ test('a new café goes from empty to a published QR menu', async ({ page }) => {
   await page.getByLabel('New menu').fill('All day');
   await page.getByRole('button', { name: 'Create menu' }).click();
   await expect(page.getByRole('heading', { name: 'All day' })).toBeVisible();
-  await page.getByRole('combobox', { name: /Add a dish to Coffee/ }).selectOption({ label: 'Toast and butter · $3.00' });
+  await page.getByRole('combobox', { name: /Add a dish to Mains/ }).selectOption({ label: 'Toast and butter · $3.00' });
   await page.locator('input[placeholder="Section name"]').first().fill('Breakfast');
   await page.getByRole('button', { name: 'Save draft' }).click();
   await expect(page.getByText('Draft saved.')).toBeVisible();
@@ -126,15 +130,15 @@ test('guest menu works without JavaScript, on a 320 px phone', async ({ browser 
   const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 320, height: 720 } });
   const guest = await context.newPage();
   await guest.goto(`/m/${slug}`);
-  await expect(guest.getByRole('heading', { level: 1, name: 'Corner Bean Café' })).toBeVisible();
+  await expect(guest.getByRole('heading', { level: 1, name: 'Northside Burger Co.' })).toBeVisible();
   await expectNoHorizontalScroll(guest);
   await guest.getByText('I avoid…').click();
   await guest.getByRole('checkbox', { name: 'Milk' }).check();
   await guest.getByRole('button', { name: 'Apply' }).click();
   await expect(guest).toHaveURL(/avoid=milk/);
   await expect(guest.getByText(/Hiding \d+ dishes with milk/)).toBeVisible();
-  await expect(guest.getByRole('heading', { name: 'Latte', exact: true })).toHaveCount(0);
-  await expect(guest.getByRole('heading', { name: 'Espresso' })).toBeVisible();
+  await expect(guest.getByRole('heading', { name: 'Vanilla milkshake', exact: true })).toHaveCount(0);
+  await expect(guest.getByRole('heading', { name: 'Cola', exact: true })).toBeVisible();
   await context.close();
 });
 
@@ -142,10 +146,10 @@ test('studio pages fit a phone and keep security headers', async ({ browser }) =
   const anonContext = await browser.newContext();
   const anon = await anonContext.newPage();
   await gotoReady(anon, '/');
-  await expect(anon.getByRole('heading', { level: 1, name: /Every dish costed/ })).toBeVisible();
+  await expect(anon.getByRole('heading', { level: 1, name: /Know what every dish earns/ })).toBeVisible();
   await expectAccessible(anon);
   const response = await anon.goto('/studio');
-  await expect(anon).toHaveURL(/\/start\?signin=1/);
+  await expect(anon).toHaveURL(/\/\?signin=1$/);
   expect(response!.headers()['content-security-policy']).toContain("frame-ancestors 'none'");
   const context = await browser.newContext({ viewport: { width: 375, height: 812 } });
   const page = await context.newPage();

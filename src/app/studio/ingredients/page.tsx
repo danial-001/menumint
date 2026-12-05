@@ -34,7 +34,7 @@ export default async function IngredientsPage({ searchParams }: Props) {
 
   return (
     <>
-      <PageHeader eyebrow="Studio" title="Ingredients" description="What you buy and what you pay. Allergens live here, and every recipe inherits them."
+      <PageHeader eyebrow="Kitchen" title="Ingredients" description="What you buy and what you pay. Allergens live here, and every recipe inherits them."
         actions={<Link href={keep({ new: '1' })} scroll={false} className="btn btn-primary"><Plus size={18} aria-hidden />Add ingredient</Link>} />
 
       {params.saved && <p role="status" className="notice notice-success mb-4">{params.saved}</p>}

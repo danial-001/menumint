@@ -12,7 +12,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ slug
   if (!menu) return new Response('Not found', { status: 404 });
   const url = `${env.APP_URL}/m/${menu.slug}`;
   const format = new URL(request.url).searchParams.get('format') === 'png' ? 'png' : 'svg';
-  const options = { errorCorrectionLevel: 'M' as const, margin: 2, color: { dark: '#2E211A', light: '#FFFFFF' } };
+  const options = { errorCorrectionLevel: 'M' as const, margin: 2, color: { dark: '#18181B', light: '#FFFFFF' } };
   const headers = { 'Cache-Control': 'private, no-store', 'Content-Disposition': `attachment; filename="${menu.slug}-qr.${format}"` };
   if (format === 'png') {
     const png = await QRCode.toBuffer(url, { ...options, width: 1200 });

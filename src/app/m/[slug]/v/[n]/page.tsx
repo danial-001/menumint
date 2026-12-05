@@ -14,7 +14,7 @@ export default async function VersionPage({ params, searchParams }: Props) {
   const menu = await publicMenu(slug, Number(n));
   if (!menu) notFound();
   return (
-    <main className="min-h-dvh sm:bg-roast-950 sm:bg-[radial-gradient(60%_50%_at_50%_0%,rgba(31,158,120,0.22),transparent_70%)] sm:py-px">
+    <main className="min-h-dvh sm:dot-grid sm:bg-cream sm:py-px">
       <MenuView snapshot={menu.snapshot} versionNo={menu.versionNo} publishedAt={menu.publishedAt.toISOString()} sha={menu.sha256} isLive={menu.isLive} avoid={parseAvoid((await searchParams).avoid)} />
     </main>
   );

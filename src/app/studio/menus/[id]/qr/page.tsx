@@ -15,7 +15,7 @@ export default async function QrPage({ params }: { params: Promise<{ id: string 
   if (!menu) notFound();
   const versions = await listVersions(actor, id);
   const url = `${env.APP_URL}/m/${menu.slug}`;
-  const svg = await QRCode.toString(url, { type: 'svg', errorCorrectionLevel: 'M', margin: 1, color: { dark: '#2E211A', light: '#FFFFFF' } });
+  const svg = await QRCode.toString(url, { type: 'svg', errorCorrectionLevel: 'M', margin: 1, color: { dark: '#18181B', light: '#FFFFFF' } });
   return (
     <>
       <PageHeader back={{ href: '/studio/menus', label: 'Menus' }} eyebrow="QR code" title={menu.title} description="The code always opens the live version, so you never need to reprint it after publishing." />

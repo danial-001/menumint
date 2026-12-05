@@ -1,34 +1,7 @@
 'use client';
 
 import { animate, useReducedMotion } from 'motion/react';
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-
-const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
-
-/**
- * Fades content up when it scrolls into view. Only content that starts below the fold is "armed",
- * so the first screen never flashes and the page reads fine without JavaScript.
- */
-export function Reveal({ children, className = '', delay = 0, as: Tag = 'div' }: { children: React.ReactNode; className?: string; delay?: number; as?: 'div' | 'section' | 'li' | 'figure' }) {
-  const ref = useRef<HTMLElement>(null);
-  const [armed, setArmed] = useState(false);
-  const [inView, setInView] = useState(false);
-  useIsoLayoutEffect(() => {
-    const el = ref.current;
-    if (!el || el.getBoundingClientRect().top < window.innerHeight * 0.92) return;
-    setArmed(true);
-    const io = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) { setInView(true); io.disconnect(); }
-    }, { rootMargin: '0px 0px -8% 0px' });
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-  return (
-    <Tag ref={ref as never} className={`reveal ${armed ? 'armed' : ''} ${inView ? 'is-in' : ''} ${className}`} style={delay ? ({ '--d': `${delay}ms` } as React.CSSProperties) : undefined}>
-      {children}
-    </Tag>
-  );
-}
+import { useEffect, useRef, useState } from 'react';
 
 /** A number that tweens to its new value. Screen readers and tests always get the final text. */
 export function CountUp({ value, decimals = 0, prefix = '', suffix = '', duration = 0.9, className = '' }: { value: number; decimals?: number; prefix?: string; suffix?: string; duration?: number; className?: string }) {

@@ -23,7 +23,7 @@ export default async function RecipePage({ params, searchParams }: Props) {
   return (
     <>
       <PageHeader back={{ href: recipe.kind === 'prep' ? '/studio/recipes?kind=prep' : '/studio/recipes', label: recipe.kind === 'prep' ? 'Preps' : 'Dishes' }} title={recipe.name}
-        description={recipe.kind === 'prep' ? 'A batch preparation. Dishes that use it inherit its cost and allergens.' : 'Change anything and the cost, margin, allergens and guest preview update immediately.'} />
+        description={recipe.kind === 'prep' ? 'A batch preparation. Dishes that use it inherit its cost and allergens.' : 'Change anything and the cost, profit, allergens and guest preview update immediately.'} />
       {saved && <p role="status" className="notice notice-success mb-4">Created. The live menu changes only when you publish.</p>}
       <RecipeEditor key={recipe.id} recipe={toEditorRecipe(recipe)} kind={recipe.kind} currency={actor.currency} cafeName={actor.cafeName}
         thresholds={{ healthyFrom: actor.healthyFrom, thinFrom: actor.thinFrom }} onMenus={onMenus}

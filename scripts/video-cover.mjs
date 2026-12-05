@@ -5,40 +5,40 @@ import { getDisplayFont } from './demo-capture.mjs';
 
 const font = await getDisplayFont();
 const b64 = async (path) => (await readFile(path)).toString('base64');
-const [editor, phone, mark] = await Promise.all([
-  b64('docs/launch/screenshot-recipe-editor.png'), b64('docs/launch/screenshot-guest-phone.png'), readFile('public/brand/mark.svg', 'utf8'),
+const [overview, phone, mark] = await Promise.all([
+  b64('docs/launch/screenshot-overview.png'), b64('docs/launch/screenshot-guest-phone.png'), readFile('public/brand/mark.svg', 'utf8'),
 ]);
 const html = `<!doctype html><meta charset="utf-8"><style>
 @font-face{font-family:Display;src:url(data:font/woff2;base64,${font});font-weight:100 900}
 *{box-sizing:border-box;margin:0}
-body{width:1920px;height:1080px;overflow:hidden;color:#FBF6EE;font-family:system-ui,'Segoe UI',sans-serif;position:relative;
-  background:radial-gradient(55% 70% at 75% 10%,#1F9E7850,transparent 70%),radial-gradient(40% 50% at 95% 80%,#E0A93B30,transparent 70%),radial-gradient(40% 50% at 0% 100%,#8FD9BD18,transparent 70%),#16100C}
-.grid{position:absolute;inset:0;background-image:linear-gradient(#FBF6EE0c 1px,transparent 1px),linear-gradient(90deg,#FBF6EE0c 1px,transparent 1px);background-size:72px 72px;-webkit-mask-image:radial-gradient(60% 70% at 30% 50%,#000 20%,transparent 80%)}
-.left{position:absolute;left:100px;top:0;bottom:0;width:880px;display:flex;flex-direction:column;justify-content:center}
-.tag{display:inline-flex;align-items:center;gap:14px;font-weight:700;font-size:22px;letter-spacing:.16em;color:#C9B8A3}
-.tag b{background:linear-gradient(135deg,#8FD9BD,#1F9E78);color:#16100C;border-radius:999px;padding:8px 18px;letter-spacing:.08em}
-.brand{display:flex;align-items:center;gap:18px;margin-top:44px;font-family:Display;font-weight:600;font-size:52px}
-.brand svg{width:68px;height:68px}.brand span span{color:#8FD9BD}
-h1{font-family:Display;font-weight:600;font-size:94px;line-height:1.0;letter-spacing:-.02em;margin-top:30px}
-h1 em{font-weight:500;background:linear-gradient(100deg,#FBF6EE 0%,#8FD9BD 50%,#E0A93B 100%);-webkit-background-clip:text;color:transparent}
-p{font-size:30px;line-height:1.45;color:#C9B8A3;margin-top:30px;max-width:760px}
-.chips{display:flex;gap:12px;margin-top:40px}
-.chip{border:1.5px solid #FBF6EE30;background:#FBF6EE0d;color:#FBF6EE;font-weight:600;font-size:22px;border-radius:999px;padding:10px 20px}
-.chip.a{background:#E0A93B;border-color:#E0A93B;color:#16100C}
-.editor{position:absolute;left:960px;top:150px;width:1180px;border-radius:22px;overflow:hidden;box-shadow:0 50px 120px #000000a0,0 0 0 1.5px #FBF6EE22}
-.editor img{display:block;width:100%}
-.phone{position:absolute;left:1460px;top:350px;width:400px;border-radius:54px;background:#0E0A08;padding:14px;box-shadow:0 50px 110px #000000c0,0 0 0 1.5px #FBF6EE20}
-.phone div{border-radius:42px;overflow:hidden;height:680px}
+body{width:1920px;height:1080px;overflow:hidden;color:#18181B;font-family:Display,system-ui,sans-serif;letter-spacing:-.02em;position:relative;background:#FAFAFA}
+.dots{position:absolute;inset:0;background-image:radial-gradient(#18181B14 1.5px,transparent 1.5px);background-size:30px 30px}
+.glow{position:absolute;border-radius:50%;filter:blur(130px);opacity:.45}
+.left{position:absolute;left:110px;top:0;bottom:0;width:820px;display:flex;flex-direction:column;justify-content:center}
+.pill{align-self:flex-start;display:inline-flex;align-items:center;gap:12px;font-weight:500;font-size:22px;letter-spacing:0;color:#52525B;background:#fff;border:1.5px solid #E4E4E7;border-radius:999px;padding:11px 20px}
+.pill i{width:10px;height:10px;border-radius:50%;background:#DC2626}
+.brand{display:flex;align-items:center;gap:16px;margin-top:40px;font-weight:600;font-size:46px}
+.brand svg{width:60px;height:60px}.brand b{color:#047857;font-weight:600}
+h1{font-weight:600;font-size:92px;line-height:1.0;letter-spacing:-.045em;margin-top:26px}
+h1 span{color:#A1A1AA}
+p{font-weight:400;font-size:30px;line-height:1.4;letter-spacing:-.01em;color:#52525B;margin-top:28px;max-width:740px}
+.chips{display:flex;gap:12px;margin-top:38px}
+.chip{background:#fff;border:1.5px solid #E4E4E7;font-weight:500;font-size:22px;letter-spacing:0;border-radius:999px;padding:11px 20px}
+.chip.a{background:#18181B;border-color:#18181B;color:#fff}
+.shot{position:absolute;left:990px;top:120px;width:1240px;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 60px 120px -30px #09090b55,0 0 0 1.5px #E4E4E7}
+.shot img{display:block;width:100%}
+.phone{position:absolute;left:1500px;top:390px;width:370px;border-radius:52px;background:#09090B;padding:12px;box-shadow:0 60px 110px -20px #09090b80}
+.phone div{border-radius:41px;overflow:hidden;height:640px;background:#fff}
 .phone img{display:block;width:100%}
-</style><div class="grid"></div>
+</style><div class="glow" style="width:900px;height:900px;left:-300px;top:-420px;background:#6EE7B7"></div><div class="glow" style="width:800px;height:800px;right:-200px;bottom:-450px;background:#FCD34D"></div><div class="dots"></div>
 <div class="left">
-  <div class="tag">THE 50 PROJECTS CHALLENGE <b>04 / 50</b></div>
-  <div class="brand">${mark}<span>Menu<span>Mint</span></span></div>
-  <h1>Every dish costed.<br><em>Every allergen traced.</em></h1>
-  <p>The menu studio for small cafés: exact recipe costs, allergen labels derived from ingredients, QR menus you publish.</p>
-  <div class="chips"><span class="chip">Next.js 16</span><span class="chip">PostgreSQL</span><span class="chip a">Live demo</span></div>
+  <div class="pill"><i></i>Beef went up 17%. The menu didn’t.</div>
+  <div class="brand">${mark}<span>Menu<b>Mint</b></span></div>
+  <h1>Know what every<br>dish earns.<br><span>Fix it in one click.</span></h1>
+  <p>Live dish costs, price-rise alerts with suggested prices, and QR menus with allergens traced from the recipe.</p>
+  <div class="chips"><span class="chip a">Project 04 / 50</span><span class="chip">Live demo</span></div>
 </div>
-<div class="editor"><img src="data:image/png;base64,${editor}"></div>
+<div class="shot"><img src="data:image/png;base64,${overview}"></div>
 <div class="phone"><div><img src="data:image/png;base64,${phone}"></div></div>`;
 const browser = await chromium.launch();
 for (const [scale, name] of [[1, 'menumint-video-cover.png'], [2, 'menumint-video-cover@2x.png']]) {

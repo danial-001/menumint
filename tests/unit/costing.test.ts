@@ -98,3 +98,17 @@ describe('costing properties (fast-check)', () => {
     }));
   });
 });
+
+describe('suggestedPrice', () => {
+  it('finds the lowest 10-cent price that reaches the target', async () => {
+    const { suggestedPrice, marginPercent } = await import('@/domain/costing');
+    const price = suggestedPrice('3.413474', 70)!;
+    expect(price.toFixed(2)).toBe('11.40');
+    expect(marginPercent(price, '3.413474')!.gte(70)).toBe(true);
+    expect(marginPercent(price.minus('0.10'), '3.413474')!.lt(70)).toBe(true);
+  });
+  it('returns null when no price can reach the target', async () => {
+    const { suggestedPrice } = await import('@/domain/costing');
+    expect(suggestedPrice('2', 100)).toBeNull();
+  });
+});

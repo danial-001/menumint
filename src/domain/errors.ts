@@ -13,7 +13,7 @@ export const MESSAGES = {
   EMPTY_MENU: 'Add at least one dish before publishing.',
   COSTING: 'Fix the highlighted lines before saving.',
   PUBLISHED_MENU: 'Published menus keep their history, so they can’t be deleted.',
-  CONFIRM: 'Type the café name exactly to confirm.',
+  CONFIRM: 'Type the restaurant name exactly to confirm.',
 } as const;
 export type ErrorCode = keyof typeof MESSAGES;
 

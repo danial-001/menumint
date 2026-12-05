@@ -19,7 +19,7 @@ export function NewMenuForm({ cafeSlug }: { cafeSlug: string }) {
       <Field label="New menu" name="nm-title" error={f.title}>
         <input id="nm-title" name="title" className="input" placeholder="e.g. Spring 2027" value={title} onChange={(e) => { setTitle(e.target.value); if (!touched) setSlug(`${cafeSlug}-${slugify(e.target.value)}`.slice(0, 60)); }} aria-invalid={!!f.title} />
       </Field>
-      <Field label="Web address" name="nm-slug" error={f.slug} hint="We’ll add a short code if another café uses it.">
+      <Field label="Web address" name="nm-slug" error={f.slug} hint="We’ll add a short code if another restaurant uses it.">
         <input id="nm-slug" name="slug" className="input font-mono" value={slug} onChange={(e) => { setTouched(true); setSlug(e.target.value.toLowerCase()); }} aria-invalid={!!f.slug} />
       </Field>
       <input type="hidden" name="slugEdited" value={touched ? '1' : '0'} />

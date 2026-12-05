@@ -2,9 +2,9 @@ import { Minus, TrendingDown, TrendingUp } from 'lucide-react';
 import type { MarginBand as Band } from '@/domain/costing';
 
 const META = {
-  healthy: { word: 'Healthy', Icon: TrendingUp },
-  thin: { word: 'Thin', Icon: Minus },
-  low: { word: 'Low', Icon: TrendingDown },
+  healthy: { word: 'Good', Icon: TrendingUp },
+  thin: { word: 'Watch', Icon: Minus },
+  low: { word: 'Too low', Icon: TrendingDown },
 } as const;
 
 export function MarginBand({ band, value, showWord = true }: { band: Band | null; value?: string; showWord?: boolean }) {
@@ -14,7 +14,7 @@ export function MarginBand({ band, value, showWord = true }: { band: Band | null
     <span className={`band band-${band}`}>
       <Icon size={14} strokeWidth={2.4} aria-hidden />
       {value && <span className="font-mono">{value}</span>}
-      {showWord ? <span>{word}</span> : <span className="sr-only">{word} margin</span>}
+      {showWord ? <span>{word}</span> : <span className="sr-only">{word} profit</span>}
     </span>
   );
 }

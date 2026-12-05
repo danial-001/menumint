@@ -20,14 +20,14 @@ const dbError = (p: Promise<unknown>) => p.then(() => 'no error', (e) => String(
 const code = (p: Promise<unknown>) => p.then(() => 'ok', (e) => (e instanceof DomainError ? e.code : String(e?.cause?.message ?? e?.message)));
 
 describe('ADR 001 · derived allergens', () => {
-  it('SQL recursion and the browser rules agree for every recipe in the example café', async () => {
+  it('SQL recursion and the browser rules agree for every recipe in the example restaurant', async () => {
     const actor = await newCafe();
     const catalog = await loadCatalog(db, actor.cafeId);
     const sqlResult = await allergensFor(db, actor.cafeId, catalog.recipes.map((r) => r.id));
     const graph = allergenGraph(catalog);
     for (const recipe of catalog.recipes) expect(sqlResult.get(recipe.id), recipe.name).toEqual(deriveAllergens(recipe.id, graph).contains);
-    const bread = catalog.recipes.find((r) => r.name === 'Banana bread')!;
-    expect(sqlResult.get(bread.id)).toEqual(['gluten', 'eggs', 'milk', 'tree-nuts']);
+    const brownie = catalog.recipes.find((r) => r.name === 'Chocolate brownie')!;
+    expect(sqlResult.get(brownie.id)).toEqual(['gluten', 'eggs', 'milk', 'tree-nuts', 'soya']);
   });
 
   it('Postgres refuses a prep cycle and cross-café references even from raw SQL', async () => {
@@ -35,14 +35,14 @@ describe('ADR 001 · derived allergens', () => {
     const b = await newCafe(true, 'Harbour Kitchen');
     const ca = await loadCatalog(db, a.cafeId);
     const cb = await loadCatalog(db, b.cafeId);
-    const pesto = ca.recipes.find((r) => r.name === 'House pesto')!;
-    const syrup = ca.recipes.find((r) => r.name === 'Vanilla syrup')!;
+    const pesto = ca.recipes.find((r) => r.name === 'House burger sauce')!;
+    const syrup = ca.recipes.find((r) => r.name === 'Coleslaw')!;
     await db.insert(recipeLines).values({ recipeId: syrup.id, prepId: pesto.id, position: 9, quantity: '1', unit: 'g' });
     expect(await dbError(db.insert(recipeLines).values({ recipeId: pesto.id, prepId: syrup.id, position: 9, quantity: '1', unit: 'g' }))).not.toBe('no error');
     expect(await dbError(db.insert(recipeLines).values({ recipeId: pesto.id, ingredientId: cb.ingredients[0].id, position: 9, quantity: '1', unit: 'g' }))).not.toBe('no error');
     const [section] = await db.select({ id: menuSections.id }).from(menuSections).innerJoin(menus, eq(menus.id, menuSections.menuId)).where(eq(menus.cafeId, a.cafeId)).limit(1);
     expect(await dbError(db.insert(menuItems).values({ sectionId: section.id, recipeId: cb.recipes.find((r) => r.kind === 'dish')!.id, position: 99 }))).not.toBe('no error');
-    expect(await code(saveRecipe(a, pesto.id, { name: 'House pesto', kind: 'prep', description: '', yieldQuantity: '300', yieldUnit: 'g', mayContain: [], lines: [{ prepId: syrup.id, quantity: '5', unit: 'g' }] }))).toBe('CYCLE');
+    expect(await code(saveRecipe(a, pesto.id, { name: 'House burger sauce', kind: 'prep', description: '', yieldQuantity: '950', yieldUnit: 'g', mayContain: [], lines: [{ prepId: syrup.id, quantity: '5', unit: 'g' }] }))).toBe('CYCLE');
   });
 });
 
@@ -67,17 +67,17 @@ describe('ADR 002 · immutable published versions', () => {
     const [menu] = await listMenus(actor);
     const review = (await reviewMenu(actor, menu.id))!;
     expect(review.live!.versionNo).toBe(1);
-    expect(review.changes[0]).toMatchObject({ group: 'allergens', severity: 'attention', summary: 'Banana bread now contains Tree nuts' });
-    expect(review.changes[1]).toMatchObject({ group: 'prices', summary: 'Hot chocolate price changed', before: '$4.40', after: '$4.60' });
+    expect(review.changes[0]).toMatchObject({ group: 'allergens', severity: 'attention', summary: 'Chocolate brownie now contains Tree nuts' });
+    expect(review.changes[1]).toMatchObject({ group: 'prices', summary: 'Fresh lemonade price changed', before: '$4.00', after: '$4.50' });
 
     const live = await publicMenu(menu.slug);
-    const bread = live!.snapshot.sections.flatMap((s) => s.dishes).find((d) => d.name === 'Banana bread')!;
-    expect(bread.allergens).not.toContain('tree-nuts'); // the draft has not leaked
+    const brownie = live!.snapshot.sections.flatMap((s) => s.dishes).find((d) => d.name === 'Chocolate brownie')!;
+    expect(brownie.allergens).not.toContain('tree-nuts'); // the draft has not leaked
 
     const published = await publishMenu(actor, menu.id);
     expect(published.versionNo).toBe(2);
     const v2 = await publicMenu(menu.slug);
-    expect(v2!.snapshot.sections.flatMap((s) => s.dishes).find((d) => d.name === 'Banana bread')!.allergens).toContain('tree-nuts');
+    expect(v2!.snapshot.sections.flatMap((s) => s.dishes).find((d) => d.name === 'Chocolate brownie')!.allergens).toContain('tree-nuts');
     expect((await publicMenu(menu.slug, 1))!.isLive).toBe(false);
     expect(await code(publishMenu(actor, menu.id))).toBe('NOTHING_TO_PUBLISH');
 
@@ -97,15 +97,16 @@ describe('ADR 002 · immutable published versions', () => {
 });
 
 describe('ADR 003 · exact money and units', () => {
-  it('costs the example latte to the cent after the milk price rise and reports impact', async () => {
+  it('costs the example burger to the cent after the beef price rise and reports impact', async () => {
     const actor = await newCafe();
     const catalog = await loadCatalog(db, actor.cafeId);
     const book = costBook(catalog);
-    const latte = catalog.recipes.find((r) => r.name === 'Latte')!;
-    expect(recipeCost(book.recipes.get(latte.id)!, book).total.toFixed(4)).toBe('1.0020');
-    const milk = catalog.ingredients.find((i) => i.name === 'Whole milk')!;
-    const saved = await saveIngredient(actor, milk.id, { name: 'Whole milk', category: 'Dairy', packSize: '1', packUnit: 'l', packPrice: '2.60', density: '1.03', allergens: ['milk'] });
-    expect(saved.affected).toBe(6); // flat white, latte, cappuccino, vanilla latte, chai latte, hot chocolate
+    const burger = catalog.recipes.find((r) => r.name === 'Classic beef burger')!;
+    // 2.10 beef + 0.50 bun + 0.30 cheddar + 0.06 lettuce + 0.096 tomato + 0.021 onion + 0.1044737 sauce (3.97 / 950 g × 25) + 0.052 butter + 0.18 box
+    expect(recipeCost(book.recipes.get(burger.id)!, book).total.toFixed(4)).toBe('3.4135');
+    const beef = catalog.ingredients.find((i) => i.name === 'Beef mince (20% fat)')!;
+    const saved = await saveIngredient(actor, beef.id, { name: 'Beef mince (20% fat)', category: 'Meat', packSize: '1', packUnit: 'kg', packPrice: '15.00', allergens: [] });
+    expect(saved.affected).toBe(4); // classic, double smash, bacon cheeseburger, kids' cheeseburger
   });
 
   it('refuses mass↔volume without a density with a clear message', async () => {

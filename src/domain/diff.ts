@@ -56,7 +56,7 @@ export function diffMenus(live: MenuSnapshot | null, draft: MenuSnapshot): MenuC
   if (live) {
     if (live.menu.title !== draft.menu.title) changes.push({ group: 'text', summary: 'Menu title changed', before: live.menu.title, after: draft.menu.title, severity: 'normal' });
     if (live.menu.subtitle !== draft.menu.subtitle) changes.push({ group: 'text', summary: 'Menu note changed', before: live.menu.subtitle || '—', after: draft.menu.subtitle || '—', severity: 'normal' });
-    if (live.cafe.name !== draft.cafe.name) changes.push({ group: 'text', summary: 'Café name changed', before: live.cafe.name, after: draft.cafe.name, severity: 'normal' });
+    if (live.cafe.name !== draft.cafe.name) changes.push({ group: 'text', summary: 'Restaurant name changed', before: live.cafe.name, after: draft.cafe.name, severity: 'normal' });
     const order = (s: MenuSnapshot) => s.sections.map((x) => `${x.title}:${x.dishes.map((d) => d.recipeId).join(',')}`).join('|');
     const titles = (s: MenuSnapshot) => s.sections.map((x) => x.title).join('|');
     if (titles(live) !== titles(draft)) changes.push({ group: 'text', summary: 'Sections changed', before: live.sections.map((s) => s.title).join(', ') || '—', after: draft.sections.map((s) => s.title).join(', ') || '—', severity: 'normal' });

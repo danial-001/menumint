@@ -31,15 +31,15 @@ export async function setUpCursor(context) {
         *{scrollbar-width:none}
         ::-webkit-scrollbar{display:none}
                 #recording-cursor{position:fixed;inset:0 auto auto 0;z-index:2147483647;width:28px;height:28px;pointer-events:none;
-          visibility:hidden;filter:drop-shadow(0 2px 2px #2e211a60)}
-        .recording-ripple{position:fixed;margin:-16px;width:32px;height:32px;border:2px solid #1f9e78;border-radius:50%;
+          visibility:hidden;filter:drop-shadow(0 2px 3px #09090b55)}
+        .recording-ripple{position:fixed;margin:-16px;width:32px;height:32px;border:2px solid #10b981;border-radius:50%;
           pointer-events:none;z-index:2147483646;animation:recording-ripple 480ms ease-out forwards}
         @keyframes recording-ripple{from{opacity:1;transform:scale(.3)}to{opacity:0;transform:scale(1.55)}}
       `;
       document.head.append(style);
       const cursor = document.createElement('div');
       cursor.id = 'recording-cursor';
-      cursor.innerHTML = '<svg viewBox="0 0 26 26"><path d="M4 2v18l4.8-4.5 3.2 7 3.1-1.5-3.2-6.5 6.6-.4Z" fill="#fff" stroke="#2e211a" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+      cursor.innerHTML = '<svg viewBox="0 0 26 26"><path d="M4 2v18l4.8-4.5 3.2 7 3.1-1.5-3.2-6.5 6.6-.4Z" fill="#fff" stroke="#18181b" stroke-width="1.5" stroke-linejoin="round"/></svg>';
       document.body.append(cursor);
       const place = (x, y) => {
         cursor.style.transform = `translate(${x - 4}px,${y - 2}px)`;
@@ -101,12 +101,12 @@ export async function getDisplayFont() {
     const css = await readFile(join(folder, file), 'utf8');
     for (const face of css.match(/@font-face\{[^}]*\}/g) ?? []) {
       const source = face.match(/media\/([^)"]+\.woff2)/);
-      if (face.includes('font-family:Fraunces;') && source[1].includes('-s.p.') && source) {
+      if (/font-family:Geist;/.test(face) && source && source[1].includes('-s.p.')) {
         return (await readFile(join('.next/static/media', source[1]))).toString('base64');
       }
     }
   }
-  throw new Error('Build MenuMint locally before recording to load Fraunces.');
+  throw new Error('Build MenuMint locally before recording to load Geist.');
 }
 
 const fontFace = (font) => `@font-face{font-family:Display;src:url(data:font/woff2;base64,${font});font-weight:200 800}`;
@@ -115,7 +115,7 @@ export async function graphics(page, font, viewport, html, styles) {
   await page.setViewportSize(viewport);
   await page.setContent(`<!doctype html><meta charset="utf-8"><style>
     ${fontFace(font)}
-    *{box-sizing:border-box} body{margin:0;color:#FBF6EE;font:600 25px/1.2 Display, sans-serif}
+    *{box-sizing:border-box} body{margin:0;color:#18181B;font:600 25px/1.2 Display, system-ui, sans-serif}
     ${styles}
   </style>${html}`);
   await page.evaluate(() => document.fonts.load('600 30px Display'));
@@ -193,12 +193,12 @@ export async function encodeScene({ pages, work, key, duration, viewport, graphi
     `[${index}:v]fps=60,scale=${picture.width}:${picture.height}:flags=lanczos:in_range=pc:out_range=tv,setsar=1,format=yuv420p[p${index}]`);
   let source = 'p0';
   if (frame) {
-    chains.push(`[p0]pad=${width}:${height}:${frame.x}:${frame.y}:0x16100c[framed]`);
+    chains.push(`[p0]pad=${width}:${height}:${frame.x}:${frame.y}:0xFAFAFA[framed]`);
     source = 'framed';
   } else if (split) {
     const layout = portrait ? '0_46|0_712' : `0_46|${pane.width}_46`;
-    const divider = portrait ? '' : `,drawbox=x=${pane.width - 1}:y=0:w=2:h=ih:color=0x16100c:t=fill`;
-    chains.push(`[p0][p1]xstack=inputs=2:layout=${layout}:fill=0x16100c,pad=${width}:${height}:0:0:0x16100c${divider}[split]`);
+    const divider = portrait ? '' : `,drawbox=x=${pane.width - 1}:y=0:w=2:h=ih:color=0xE4E4E7:t=fill`;
+    chains.push(`[p0][p1]xstack=inputs=2:layout=${layout}:fill=0xF4F4F5,pad=${width}:${height}:0:0:0xF4F4F5${divider}[split]`);
     source = 'split';
   }
   if (caption) {
@@ -206,11 +206,11 @@ export async function encodeScene({ pages, work, key, duration, viewport, graphi
     const labels = split ? `<div class="label agency">Sara’s studio</div><div class="label client">A guest’s phone</div>` : '';
     const [step, text] = caption.includes(' | ') ? caption.split(' | ') : [null, caption];
     await graphics(graphic, font, viewport, `${frame?.header ?? labels}<div class="caption">${step ? `<span class="step">${step}</span>` : ''}<span>${text}</span></div>`, `
-      .caption{position:absolute;left:50%;transform:translateX(-50%);bottom:54px;max-width:calc(100% - 160px);display:flex;align-items:center;gap:18px;
-        padding:14px 30px 15px 14px;background:linear-gradient(180deg,#2A1F18f2,#16100Cf5);border:1.5px solid #8FD9BD40;border-radius:999px;
-        font:500 ${portrait ? 28 : 30}px/1.3 system-ui,'Segoe UI',sans-serif;color:#FBF6EE;white-space:nowrap;box-shadow:0 18px 50px #00000059,0 0 0 1px #ffffff10 inset}
-      .caption .step{font:700 20px/1 system-ui,sans-serif;letter-spacing:.08em;color:#16100C;background:linear-gradient(135deg,#8FD9BD,#1F9E78);border-radius:999px;padding:10px 16px}
-      .label{position:absolute;top:8px;left:64px;font:600 22px/1.4 system-ui,sans-serif;color:#C9B8A3;letter-spacing:.04em}
+      .caption{position:absolute;left:50%;transform:translateX(-50%);bottom:52px;max-width:calc(100% - 160px);display:flex;align-items:center;gap:16px;
+        padding:12px 28px 12px 12px;background:#18181Bf2;border-radius:999px;-webkit-backdrop-filter:blur(8px);
+        font:500 ${portrait ? 27 : 29}px/1.3 Display,system-ui,sans-serif;letter-spacing:-.01em;color:#FAFAFA;white-space:nowrap;box-shadow:0 24px 60px -12px #09090b66,0 0 0 1px #ffffff14 inset}
+      .caption .step{font:600 19px/1 Display,system-ui,sans-serif;color:#052E1F;background:#34D399;border-radius:999px;padding:10px 15px}
+      .label{position:absolute;top:8px;left:64px;font:500 22px/1.4 Display,system-ui,sans-serif;color:#52525B}
       .client{top:${portrait ? 674 : 8}px;left:${portrait ? 64 : pane.width + 64}px}
       ${frame?.styles ?? ''}
     `);
@@ -235,10 +235,28 @@ export async function encodeScene({ pages, work, key, duration, viewport, graphi
   return { output, tail };
 }
 
-export async function joinScenes(work, clips, output) {
-  const manifest = join(work, 'scenes.txt');
-  await writeFile(manifest, clips.map((path) => `file '${path.replaceAll('\\', '/').replaceAll("'", "'\\''")}'`).join('\n') + '\n');
-  await run(ffmpeg, [...silent, '-f', 'concat', '-safe', '0', '-i', manifest, '-c', 'copy', '-movflags', '+faststart', output]);
+/** Joins scenes with real cross-transitions (ffmpeg xfade), re-encoded once at the end. */
+export async function joinScenes(work, clips, output, { durations, transitions = [], overlap = 0.5 } = {}) {
+  if (!durations) {
+    const manifest = join(work, 'scenes.txt');
+    await writeFile(manifest, clips.map((path) => `file '${path.replaceAll('\\', '/').replaceAll("'", "'\\''")}'`).join('\n') + '\n');
+    await run(ffmpeg, [...silent, '-f', 'concat', '-safe', '0', '-i', manifest, '-c', 'copy', '-movflags', '+faststart', output]);
+    return;
+  }
+  const args = [...silent];
+  for (const clip of clips) args.push('-i', clip);
+  const chains = [];
+  let label = '0:v';
+  let elapsed = durations[0];
+  for (let i = 1; i < clips.length; i++) {
+    const out = i === clips.length - 1 ? 'out' : `x${i}`;
+    const offset = (elapsed - overlap).toFixed(3);
+    chains.push(`[${label}][${i}:v]xfade=transition=${transitions[i - 1] ?? 'fade'}:duration=${overlap}:offset=${offset}[${out}]`);
+    label = out;
+    elapsed += durations[i] - overlap;
+  }
+  await run(ffmpeg, [...args, '-filter_complex', chains.join(';'), '-map', '[out]', '-an', '-c:v', 'libx264', '-profile:v', 'high', '-preset', 'slow',
+    '-crf', '17', '-pix_fmt', 'yuv420p', '-color_range', 'tv', '-r', '60', '-threads', '4', '-movflags', '+faststart', output]);
 }
 
 /** A slow camera push towards a region of the page, like an editor's zoom. The cursor stays outside the zoomed layer. */

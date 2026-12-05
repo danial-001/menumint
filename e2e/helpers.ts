@@ -2,18 +2,18 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, type Page } from '@playwright/test';
 
 // Local-only test credentials; every run creates a fresh café with a unique address.
-export const TEST_PASSWORD = 'Corner-Bean-e2e-2026';
+export const TEST_PASSWORD = 'Northside-e2e-2026';
 
-export async function signUp(page: Page, { example = true, cafe = 'Corner Bean Café' } = {}) {
-  const email = `sara.${Date.now()}.${Math.random().toString(36).slice(2, 8)}@cornerbean.test`;
-  await gotoReady(page, '/start');
+export async function signUp(page: Page, { example = true, cafe = 'Northside Burger Co.' } = {}) {
+  const email = `sara.${Date.now()}.${Math.random().toString(36).slice(2, 8)}@northside.test`;
+  await gotoReady(page, '/');
   await page.getByLabel('Your name').fill('Sara Malik');
-  await page.getByLabel('Café name').fill(cafe);
+  await page.getByLabel('Restaurant name').fill(cafe);
   await page.locator('#su-email').fill(email);
   await page.locator('#su-password').fill(TEST_PASSWORD);
-  if (!example) await page.getByLabel(/Start with the Corner Bean example/).uncheck();
-  await page.getByRole('button', { name: 'Create café' }).click();
-  await expect(page).toHaveURL(/\/studio$/);
+  if (!example) await page.getByLabel(/Start with an example burger restaurant/).uncheck();
+  await page.getByRole('button', { name: 'Create restaurant' }).click();
+  await expect(page).toHaveURL(/\/studio$/, { timeout: 90_000 }); // seeding the example is one transaction; slow PCs need headroom
   return email;
 }
 

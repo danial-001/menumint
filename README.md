@@ -2,7 +2,7 @@
 
 **Know what every dish costs. Publish a menu you can trust.**
 
-A menu studio for small cafés. Enter what you pay for ingredients once and every recipe shows its exact cost and margin. Then publish a QR menu whose allergen labels come straight from those ingredients, so they can't drift from the recipe.
+Know what every dish earns. Restaurants enter what they pay for ingredients once; MenuMint costs every dish exactly, warns when a supplier price rise pushes dishes under the profit target, suggests a fair new price, and publishes a QR menu whose allergen labels come straight from the ingredients.
 
 **Live demo:** https://menumint-danialwajahat.vercel.app · **Part of:** The 50 Projects Challenge (Project 04/50)
 
@@ -21,7 +21,7 @@ A menu studio for small cafés. Enter what you pay for ingredients once and ever
 - **QR codes** as SVG or PNG, and printable A6 table cards.
 - **Overview** of unpublished changes, margin bands (healthy, thin, low) and recent price changes.
 
-Sign up with **"Start with the Corner Bean example"** to explore a realistic café with 29 ingredients, 15 dishes and a published menu that has two edits waiting for review.
+Sign up with **"Start with an example burger restaurant"** to explore Northside Burger Co.: 34 ingredients, 15 dishes, a published menu with two edits waiting for review, and a beef price rise (+17%) that has pushed four burgers below the 70% target.
 
 ## The interesting part
 
@@ -31,7 +31,7 @@ Sign up with **"Start with the Corner Bean example"** to explore a realistic caf
 2. **Published menus are immutable** ([ADR 002](docs/adr/002-immutable-published-versions.md)). Publishing writes a JSON snapshot with a SHA-256 of its canonical form. A Postgres trigger rejects any `UPDATE` or `DELETE` on published versions; only the delete-café path may purge them. Guests read only the live snapshot, so a half-finished edit never reaches a table.
 3. **Exact money, explicit units** ([ADR 003](docs/adr/003-exact-money-and-units.md)). Postgres `numeric` and decimal.js, rounded once at display. kg↔g and L↔ml are exact. Converting ml to g is refused unless the ingredient has a density.
 
-How to see it in the demo: sign up with the example café, open **Menus → Review & publish**. "Banana bread now contains Tree nuts" is listed first, because walnuts were added to the banana bread loaf (a prep) after version 1 was published.
+How to see it in the demo: sign up with the example restaurant, open **Menus → Review & publish**. "Chocolate brownie now contains Tree nuts" is listed first, because walnuts were added to the brownie tray (a prep) after version 1 was published.
 
 ```sql
 UPDATE menu_versions SET snapshot = '{}' WHERE version_no = 1;
@@ -51,7 +51,7 @@ One Next.js app serves the owner's studio (`/studio`) and the public menu (`/m/[
 | Database | PostgreSQL (Neon, Singapore) with Drizzle ORM and SQL triggers |
 | Money | decimal.js and Postgres `numeric` |
 | Auth | Argon2id + JWT session cookie (jose) |
-| UI | Tailwind CSS 4, Motion (animations), Radix Dialog, Lucide icons; Fraunces, Geist and Geist Mono |
+| UI | Tailwind CSS 4, Motion (animations), Radix Dialog, Lucide icons; Geist and Geist Mono |
 | QR | `qrcode`, rendered on the server |
 | Tests | Vitest, fast-check, Playwright, axe-core |
 | Hosting | Vercel + Neon |
@@ -91,11 +91,11 @@ Results and what they cover: [docs/04-qa.md](docs/04-qa.md).
 
 ## Limitations
 
-- A portfolio demo: example café data is illustrative, and each café has fixed limits (300 ingredients, 200 recipes, 10 menus, 200 versions per menu).
+- A portfolio demo: example restaurant data is illustrative, and each restaurant has fixed limits (300 ingredients, 200 recipes, 10 menus, 200 versions per menu).
 - Allergen labels are only as correct as the ingredients the owner enters. The public menu says so in a fixed note.
-- One owner per café. No team roles, ordering, payments, POS integration, stock, nutrition values, translations or dish photos in v1.
+- One owner per restaurant. No team roles, ordering, payments, POS integration, stock, nutrition values, translations or photo upload (common dishes get stock photos).
 - Mass↔volume conversion needs a density per ingredient; the app never guesses.
-- One currency per café, shown with two decimals.
+- One currency per restaurant, shown with two decimals.
 
 ## Docs
 

@@ -6,23 +6,22 @@
 
 🚀 Project 04/50: MenuMint
 
-A small café changes a recipe (walnuts go into the banana bread) and the printed menu still says nothing about nuts. Most owners also don't know what a latte really costs them. MenuMint fixes both: exact recipe costs, and a QR menu whose allergen labels come straight from the recipes.
+The problem
+Beef goes up 17%. The burger is still $10.50 on the menu. Nobody re-costs forty dishes by hand every month, so profit leaks quietly. And when a guest asks "does this have nuts?", the answer is often a guess.
 
-What it does
-• Enter what you pay for ingredients once. Every dish shows its exact cost and margin, and a price rise updates every recipe that uses it
-• A split recipe editor: cost, margin, allergens and the guest's view update as you type
-• Shared preps (pesto, syrups, bakes) carry their cost and allergens into every dish that uses them
-• Review what changed, then publish. Guests scan a QR code and can hide every dish they need to avoid
+The fix
+MenuMint knows what every dish costs and earns. Enter what you pay for ingredients once, and:
+• When a supplier price changes, every dish that uses it is re-costed instantly
+• You get an alert naming the dishes that fell below your profit target, each with a suggested fair price. One click applies it
+• Allergens are never typed by hand. They come from the ingredients, through every sauce and base recipe, all the way to the guest's phone
+• Publish a QR menu. Guests filter out what they can't eat, and nothing changes for them until you review and publish
 
-Key engineering decision
-Allergens are never typed on a dish. They're stored on ingredients, and a recursive SQL query derives each dish's labels through its preps. Publishing creates a numbered snapshot, and a Postgres trigger refuses any change to a published version, so a half-finished edit can never reach a guest and history can't be rewritten. Money uses exact decimals, and the app refuses to guess between millilitres and grams.
+Try it with the example burger restaurant: the beef price rise is already waiting for you.
 
-Design
-I studied how the leaders in this space present themselves (meez, Apicbase) and how modern product sites show the product instead of describing it (Linear, Resend). The result is a warm dark "roast" look with motion that explains cause and effect: in the hero, milk gets more expensive, the latte is re-costed, the margin ring moves, and version 2 goes live on a guest's phone. Every colour comes from one token file, a test checks the contrast, and all motion turns off for people who prefer reduced motion.
-
-Built with Next.js 16, PostgreSQL on Neon and Drizzle. Covered by 22 unit tests (including property-based tests on the money maths), 8 tests against a real Postgres (immutable versions, recursion, concurrent publishing) and end-to-end journeys in Chromium, WebKit and Firefox, with automated accessibility checks.
+Under the hood
+Next.js 16 and PostgreSQL. The database itself guarantees that a published menu can never be quietly edited, money is calculated with exact decimals, and the app refuses to guess between grams and millilitres. Unit, database and end-to-end tests run in three browsers, with automated accessibility checks.
 
 🔗 Live: https://menumint-danialwajahat.vercel.app
 💻 Source code: https://github.com/danial-001/menumint
 
-#BuildInPublic #SoftwareEngineering #NextJS #PostgreSQL #WebDevelopment
+#BuildInPublic #SoftwareEngineering #NextJS #ProductDesign #Restaurants

@@ -2,6 +2,8 @@
 
 Status: **draft for approval** (2026-12-05). Once approved, this file and [`tokens.json`](tokens.json) are locked before any UI code is written. Visual summary: [`menumint-brand-board.png`](menumint-brand-board.png).
 
+> **v3 update (2026-12-05).** The brand moved to a neutral, product-first look: zinc neutrals with one emerald accent, Geist only (Fraunces retired), black primary buttons, 8/12 px radii. Token names below are kept so code did not churn; their current values live in `docs/brand/tokens.json`. Owners see *profit* rather than *margin*, with bands **Good / Watch / Too low**. The example is a burger restaurant, and copy says *restaurant* rather than *café*. See "v3" in `docs/03-design.md`.
+
 ## 1. Brand in one line
 
 **MenuMint helps a small café know what every dish costs and publish a QR menu whose allergen labels are always correct.**

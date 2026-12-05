@@ -98,7 +98,7 @@ export async function createMenuAction(_state: FormState, form: FormData): Promi
   const actor = await requireActor();
   let id: string;
   try {
-    id = await createMenu(actor, { title: str(form, 'title'), subtitle: '', slug: str(form, 'slug'), sections: [{ title: 'Coffee', dishes: [] }] }, { suggestedSlug: form.get('slugEdited') !== '1' });
+    id = await createMenu(actor, { title: str(form, 'title'), subtitle: '', slug: str(form, 'slug'), sections: [{ title: 'Mains', dishes: [] }] }, { suggestedSlug: form.get('slugEdited') !== '1' });
   } catch (error) {
     return errorState(error);
   }
@@ -160,5 +160,5 @@ export async function deleteCafeAction(_state: FormState, form: FormData): Promi
     return errorState(error);
   }
   (await cookies()).delete(sessionCookie);
-  redirect('/start?deleted=1');
+  redirect('/?deleted=1');
 }

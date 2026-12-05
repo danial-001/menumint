@@ -10,7 +10,7 @@ export const currentActor = cache(async () => actorFromToken((await cookies()).g
 
 export async function requireActor() {
   const actor = await currentActor();
-  if (!actor) redirect('/start?signin=1');
+  if (!actor) redirect('/?signin=1');
   return actor;
 }
 

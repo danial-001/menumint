@@ -103,3 +103,13 @@ export function marginBand(margin: Decimal | null, t: Thresholds = DEFAULT_THRES
 }
 
 export const formatPercent = (value: Decimal | null) => (value == null ? '—' : `${value.toDecimalPlaces(1).toFixed(1)}%`);
+
+/**
+ * The lowest price, rounded up to the next 10 cents, that brings a dish back to the target margin.
+ * price = cost / (1 − target%). Null when the target is 100% or more (no price can reach it).
+ */
+export function suggestedPrice(cost: Numeric, targetPercent: Numeric): Decimal | null {
+  const keep = dec(1).minus(dec(targetPercent).div(100));
+  if (keep.lte(0)) return null;
+  return dec(cost).div(keep).times(10).ceil().div(10);
+}

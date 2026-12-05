@@ -8,12 +8,12 @@ test('production: publish, guest filter, no-JS menu, headers, cleanup', async ({
   expect(await health.json()).toMatchObject({ status: 'ok', database: 'reachable' });
   expect(health.headers()['strict-transport-security']).toBeTruthy();
 
-  await signUp(page, { cafe: 'Smoke Test Café' });
+  await signUp(page, { cafe: 'Smoke Test Kitchen' });
   await expect(page.getByText(/2 unpublished changes, 1 about allergens/)).toBeVisible();
   await page.goto('/studio/menus');
   const slug = (await page.getByText(/^\/m\//).first().textContent())!.replace('/m/', '').trim();
   await page.getByRole('link', { name: 'Review & publish' }).click();
-  await expect(page.getByText('Banana bread now contains Tree nuts')).toBeVisible();
+  await expect(page.getByText('Chocolate brownie now contains Tree nuts')).toBeVisible();
   await page.getByLabel(/checked the allergen change/).check();
   await page.getByRole('button', { name: 'Publish version 2' }).click();
   await expect(page.getByText('Version 2 is live.')).toBeVisible();
@@ -24,7 +24,7 @@ test('production: publish, guest filter, no-JS menu, headers, cleanup', async ({
   await expect(guest.getByText(/Version 2 · Updated/)).toBeVisible();
   await guest.getByText('I avoid…').click();
   await guest.getByRole('checkbox', { name: 'Tree nuts' }).check();
-  await expect(guest.getByText('Hiding 3 dishes with tree nuts.')).toBeVisible();
+  await expect(guest.getByText('Hiding 1 dish with tree nuts.')).toBeVisible();
   await expectNoHorizontalScroll(guest);
   await expectAccessible(guest);
   await phone.close();
@@ -32,8 +32,8 @@ test('production: publish, guest filter, no-JS menu, headers, cleanup', async ({
   const noJs = await browser.newContext({ javaScriptEnabled: false });
   const plain = await noJs.newPage();
   await plain.goto(`/m/${slug}?avoid=milk`);
-  await expect(plain.getByRole('heading', { name: 'Latte', exact: true })).toHaveCount(0);
-  await expect(plain.getByRole('heading', { name: 'Espresso', exact: true })).toBeVisible();
+  await expect(plain.getByRole('heading', { name: 'Vanilla milkshake', exact: true })).toHaveCount(0);
+  await expect(plain.getByRole('heading', { name: 'Cola', exact: true })).toBeVisible();
   await noJs.close();
 
   const qr = await page.request.get(`/api/qr/${slug}?format=png`);
@@ -43,9 +43,9 @@ test('production: publish, guest filter, no-JS menu, headers, cleanup', async ({
   expect(studio.headers()['content-security-policy']).toContain("frame-ancestors 'none'");
 
   await gotoReady(page, '/studio/settings');
-  await page.getByLabel(/Type “Smoke Test Café” to confirm/).fill('Smoke Test Café');
-  await page.getByRole('button', { name: 'Delete café permanently' }).click();
-  await expect(page.getByText('Your café and all its data were deleted.')).toBeVisible();
+  await page.getByLabel(/Type “Smoke Test Kitchen” to confirm/).fill('Smoke Test Kitchen');
+  await page.getByRole('button', { name: 'Delete restaurant permanently' }).click();
+  await expect(page.getByText('Your restaurant and all its data were deleted.')).toBeVisible();
   expect((await request.get(`/m/${slug}`)).status()).toBe(404);
   console.log(`smoke passed in ${((Date.now() - started) / 1000).toFixed(1)} s`);
 });

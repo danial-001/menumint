@@ -8,7 +8,6 @@ export const envSchema = z.object({
   JWT_SECRET: z.string().min(32),
   APP_URL: z.url().refine((v) => new URL(v).origin === v, 'Use an origin without a trailing slash'),
   APP_VERSION: z.preprocess(optional, z.string().default('development')),
-  DEMO_MENU_SLUG: z.preprocess(optional, z.string().regex(/^[a-z0-9-]{3,60}$/).optional()),
   RESET_SECRET: z.preprocess(optional, z.string().min(32).optional()),
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
 });
