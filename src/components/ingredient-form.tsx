@@ -30,7 +30,7 @@ export function IngredientForm({ ingredient, categories, currency }: { ingredien
   const f = state.fields ?? {};
 
   useEffect(() => {
-    if (state.ok) router.push(`/studio/ingredients?saved=${encodeURIComponent(state.message ?? 'Saved')}`, { scroll: false });
+    if (state.ok) router.push(`/studio/ingredients?saved=${encodeURIComponent(state.message ?? 'Saved')}`);
   }, [state, router]);
 
   const perUnit = useMemo(() => {

@@ -65,7 +65,8 @@ test('recipe editor derives cost, margin and allergens live, and refuses unit gu
   await add.selectOption({ label: 'Plain flour' });
   await page.getByLabel('Quantity of Plain flour').fill('50');
   // Flour has no density, so volume units are not offered: mass only.
-  expect(await page.getByLabel('Unit for Plain flour').locator('option').allTextContents()).toEqual(['g', 'kg']);
+  // Read options inside the page: Playwright's option locators crash Firefox's content process in CI.
+  expect(await page.getByLabel('Unit for Plain flour').evaluate((s: HTMLSelectElement) => [...s.options].map((o) => o.text))).toEqual(['g', 'kg']);
   await expect(page.getByLabel('Live result').getByText('$0.86')).toBeVisible();
   await expectAccessible(page);
   await page.getByRole('button', { name: 'Create dish' }).click();
