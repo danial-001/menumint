@@ -199,7 +199,7 @@ try {
     await click(studio, studio.getByRole('link', { name: 'Chocolate brownie', exact: true }));
     await interactive(studio);
     await pause(600);
-    await zoomTo(studio, studio.getByRole('heading', { name: /Allergens/ }).first().locator('xpath=..'), 1.5, 1000);
+    await zoomTo(studio, studio.getByRole('heading', { name: /Allergens/ }).first().locator('xpath=..'), 1.25, 1000);
     await pause(2600);
     await zoomOut(studio, 700);
     await pause(400);

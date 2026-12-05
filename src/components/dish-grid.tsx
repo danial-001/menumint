@@ -38,7 +38,7 @@ function DishCard({ d, target, index }: { d: DishCardData; target: number; index
       <Link href={`/studio/recipes/${d.id}`} className="group card card-hover flex h-full flex-col overflow-hidden focus-visible:outline-offset-4">
         <div className="relative aspect-[16/10] overflow-hidden border-b border-oat-200">
           {d.photo
-            ? <Image src={d.photo} alt="" fill sizes="(min-width: 1536px) 320px, (min-width: 1280px) 380px, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-700 ease-[cubic-bezier(.2,.7,.2,1)] group-hover:scale-[1.05]" />
+            ? <Image src={d.photo} alt="" fill sizes="(min-width: 1280px) 380px, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-700 ease-[cubic-bezier(.2,.7,.2,1)] group-hover:scale-[1.05]" />
             : <div className={`grid size-full place-items-center ${bg}`}><Icon size={40} strokeWidth={1.5} className="text-espresso/70 transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-6" aria-hidden /></div>}
           {band && <span className={`band ${band.cls} absolute left-3 top-3 !bg-paper/95 backdrop-blur`}><band.Icon size={13} aria-hidden />{band.word}</span>}
           <span className="absolute right-3 top-3 rounded-full bg-espresso/85 px-2.5 py-1 font-mono text-[13px] font-semibold text-white backdrop-blur">{d.price}</span>
@@ -102,7 +102,7 @@ export function DishGrid({ dishes, target, initial = 'all' }: { dishes: DishCard
           </button>
         ))}
       </div>
-      <motion.ul layout className="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4" aria-live="polite">
+      <motion.ul layout className="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-3" aria-live="polite">
         <AnimatePresence mode="popLayout" initial={false}>
           {shown.map((d, i) => <DishCard key={d.id} d={d} target={target} index={i} />)}
         </AnimatePresence>
