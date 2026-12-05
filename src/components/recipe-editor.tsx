@@ -286,7 +286,7 @@ export function RecipeEditor({ recipe, kind: initialKind, ingredients, recipes, 
         )}
       </aside>
 
-      <div className="sticky bottom-0 z-10 -mx-4 flex flex-wrap items-center justify-between gap-3 border-t border-oat-200 bg-cream px-4 py-3 sm:-mx-8 sm:px-8 xl:col-span-2">
+      <div className="sticky bottom-0 z-10 bleed flex flex-wrap items-center justify-between gap-3 border-t border-oat-200 bg-cream/95 py-3 xl:col-span-2">
         <div className="flex items-center gap-2">
           {recipe && (confirmDelete ? (
             <>

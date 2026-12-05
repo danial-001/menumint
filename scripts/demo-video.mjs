@@ -97,12 +97,14 @@ try {
 
   // 1 · The product page
   await go(studio, '/');
-  await scene('landing', 9, '01 | The live demo in the hero runs on the example café’s real numbers.', [studio], async () => {
-    await pause(1200);
-    await glide(studio, 560, 1600);
-    await pause(3400);
-    await glide(studio, 1100, 1800);
-    await pause(1100);
+  await scene('landing', 11, '01 | The home page: a live demo and real dishes, costed from the example café.', [studio], async () => {
+    await pause(1000);
+    await glide(studio, 560, 1500);
+    await pause(3000);
+    await glide(studio, 1450, 1900);
+    await pause(1500);
+    await glide(studio, 900, 1500);
+    await pause(900);
   });
   await studio.evaluate(() => scrollTo(0, 0));
   await still(studio, 'screenshot-landing.png');
@@ -261,7 +263,7 @@ try {
       <div class="stats">
         ${[[22, 'unit tests'], [8, 'database tests'], [15, 'browser runs in CI'], [0, 'axe violations']].map(([n, l], i) => `<div class="stat rise" style="animation-delay:${450 + i * 140}ms"><b data-n="${n}">0</b><small>${l}</small></div>`).join('')}
       </div>
-      <div class="url rise" style="animation-delay:1100ms"><span>menumint-danialwajahat.vercel.app</span><span>github.com/danial-001/menumint</span></div></main>`, styles);
+      <div class="url rise" style="animation-delay:1100ms"><span>menumint-danialwajahat.vercel.app</span></div></main>`, styles);
     await card.evaluate(() => {
       for (const el of document.querySelectorAll('[data-n]')) {
         const n = Number(el.dataset.n), t0 = performance.now() + 500;

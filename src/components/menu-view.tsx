@@ -63,10 +63,7 @@ export function MenuView({ snapshot, versionNo, publishedAt, avoid: initialAvoid
     <div className={embedded ? 'bg-cream' : 'mx-auto min-h-dvh max-w-[640px] bg-cream sm:my-10 sm:min-h-0 sm:overflow-clip sm:rounded-[30px] sm:shadow-[0_40px_100px_-30px_rgba(0,0,0,0.7),0_0_0_1px_rgba(251,246,238,0.08)]'}>
       <header className="roast grain relative isolate overflow-hidden px-5 pb-7 pt-7 sm:px-8">
         <div className="absolute inset-0 -z-10 bg-[radial-gradient(70%_90%_at_100%_0%,rgba(31,158,120,0.32),transparent_70%),radial-gradient(50%_60%_at_0%_100%,rgba(224,169,59,0.16),transparent_70%)]" aria-hidden />
-        <div className="flex items-center justify-between">
-          <p className="flex items-center gap-2 text-[13px] text-foam"><Mark size={18} />Menu</p>
-          {isLive && !embedded && <p className="inline-flex items-center gap-2 rounded-full border border-cream/15 bg-cream/[0.06] px-3 py-1 text-[12px] text-latte"><span className="pulse-dot size-1.5 rounded-full bg-foam text-foam" aria-hidden />Live · v{versionNo}</p>}
-        </div>
+        <p className="flex items-center gap-2 text-[13px] text-foam"><Mark size={18} />Menu</p>
         <h1 className="display mt-5 text-[38px] leading-[1.02] tracking-[-0.01em]">{snapshot.cafe.name}</h1>
         <p className="mt-3 font-semibold text-foam">{snapshot.menu.title}</p>
         {snapshot.menu.subtitle && <p className="mt-0.5 text-[15px] text-latte">{snapshot.menu.subtitle}</p>}

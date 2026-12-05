@@ -106,6 +106,19 @@
   .notice-success { background: var(--color-mint-50); color: var(--color-mint-900); }
   .notice-attention { background: var(--color-saffron-50); color: var(--color-saffron-800); }
 
+  /* One layout rhythm for every page: same max width, same gutters, same section spacing. */
+  .wrap { width: 100%; max-width: 1200px; margin-inline: auto; padding-inline: 20px; }
+  .bleed { margin-inline: -20px; padding-inline: 20px; }
+  .section { padding-block: 88px; }
+  @media (min-width: 640px) { .wrap { padding-inline: 32px; } .bleed { margin-inline: -32px; padding-inline: 32px; } }
+  @media (min-width: 1024px) { .wrap { padding-inline: 40px; } .bleed { margin-inline: -40px; padding-inline: 40px; } .section { padding-block: 120px; } }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+
+  .photo-card { position: relative; overflow: hidden; border-radius: 22px; isolation: isolate; background: var(--color-roast-800); }
+  .photo-card img { transition: transform 900ms var(--ease-brand); }
+  .photo-card:hover img { transform: scale(1.045); }
+  .photo-card::after { content: ''; position: absolute; inset: 0; z-index: 0; background: linear-gradient(180deg, transparent 35%, rgba(22, 16, 12, 0.88) 100%); pointer-events: none; }
+
   .card-hover { transition: transform 220ms var(--ease-brand), box-shadow 220ms var(--ease-brand), border-color 220ms var(--ease-brand); }
   .card-hover:hover { transform: translateY(-2px); box-shadow: var(--shadow-lift); border-color: var(--color-oat-400); }
   .stat-tile { position: relative; overflow: hidden; }

@@ -15,7 +15,7 @@ import { Mark } from '../brand';
 const PHASES = [
   { milk: '$0.40', milkPrice: '$2.00 / L', cost: '$0.92', margin: 79.5, version: 1, toast: null },
   { milk: '$0.48', milkPrice: '$2.40 / L', cost: '$1.00', margin: 77.7, version: 1, toast: 'Whole milk now $2.40 / L · 6 recipes re-costed' },
-  { milk: '$0.48', milkPrice: '$2.40 / L', cost: '$1.00', margin: 77.7, version: 2, toast: 'Version 2 published · guests see it now' },
+  { milk: '$0.48', milkPrice: '$2.40 / L', cost: '$1.00', margin: 77.7, version: 2, toast: 'Menu published · guests see it now' },
 ] as const;
 
 function Ring({ value }: { value: number }) {
@@ -42,7 +42,7 @@ export function HeroDemo() {
   const changed = p.milk !== PHASES[0].milk;
 
   return (
-    <div className="relative mx-auto w-full max-w-[1060px]" role="img" aria-label="MenuMint recipe editor: a latte costs $0.92 with a 79.5% margin. When milk rises to $2.40 a litre the cost becomes $1.00 and the margin 77.7%, then version 2 of the menu is published to guests' phones.">
+    <div className="relative mx-auto w-full max-w-[1060px]" role="img" aria-label="MenuMint recipe editor: a latte costs $0.92 with a 79.5% margin. When milk rises to $2.40 a litre the cost becomes $1.00 and the margin 77.7%, then the menu is published to guests' phones.">
       <div aria-hidden>
         {/* glow under the window */}
         <div className="absolute inset-x-[10%] -bottom-10 top-10 rounded-[40px] bg-[radial-gradient(closest-side,rgba(31,158,120,0.35),transparent)] blur-2xl" />
@@ -100,7 +100,7 @@ export function HeroDemo() {
                 <div className="rounded-xl bg-cream/[0.05] p-3"><p className="text-[11px] text-latte">Price</p><p className="font-mono text-[18px] text-cream">$4.50</p></div>
               </div>
               <div className={`mt-4 flex items-center justify-center gap-2 rounded-xl py-2.5 text-[13px] font-semibold transition-all duration-500 ${p.version === 2 ? 'bg-mint-500 text-white shadow-[var(--shadow-glow)]' : changed ? 'bg-cream text-roast-950' : 'bg-cream/10 text-latte'}`}>
-                {p.version === 2 ? <><Check size={14} />Version 2 is live</> : 'Review & publish'}
+                {p.version === 2 ? <><Check size={14} />Published to guests</> : 'Review & publish'}
               </div>
             </div>
           </div>
@@ -121,7 +121,7 @@ export function HeroDemo() {
             <div className="overflow-hidden rounded-[24px] bg-cream text-left">
               <div className="bg-roast-950 px-4 pb-3 pt-5">
                 <p className="display text-[15px] text-cream">Corner Bean Café</p>
-                <p className="mt-0.5 flex items-center gap-1 text-[10px] text-foam"><span className="size-1.5 rounded-full bg-foam" />Version {p.version} · live</p>
+                <p className="mt-0.5 flex items-center gap-1 text-[10px] text-foam"><span className="size-1.5 rounded-full bg-foam" />Winter menu</p>
               </div>
               <div className="px-4 py-3">
                 <p className="text-[9px] font-semibold uppercase tracking-[0.14em] text-mocha">Coffee</p>

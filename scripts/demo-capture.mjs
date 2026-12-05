@@ -6,8 +6,6 @@ import { promisify } from 'node:util';
 const run = promisify(execFile);
 const ffmpeg = process.env.FFMPEG ?? 'ffmpeg';
 const clock = () => Date.now() / 1000;
-const espresso = '#16100C';
-const foam = '#8FD9BD';
 const silent = ['-hide_banner', '-loglevel', 'error', '-y'];
 export const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 export const strip = (value) => String(value)

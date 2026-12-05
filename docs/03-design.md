@@ -24,6 +24,14 @@ The first release looked correct but flat: beige cards on beige, a sign-up form 
 - **Recipe editor**: dark live-result card with a margin ring, a "where the cost goes" share bar, values that bump when they change, and allergen provenance as a small timeline.
 - **Guest menu**: dark header with a pulsing "Live · v2" badge, a scroll-spy section bar, dotted price leaders, dish counts per section. On desktop the menu floats as a sheet over the dark canvas.
 
+### v2.1 refinements (owner review)
+
+- The home page speaks to café owners only: no GitHub, source code, SQL or "challenge" mentions, and no "New" announcement pill. The footer is plain navigation.
+- Real food photography (Unsplash, see [photo credits](brand/photo-credits.md)): a "Your dishes" gallery with each dish's real cost, margin and allergens; a barista photo in "Why it's safe"; a café counter behind the final call to action; and a coffee-and-pastries panel on the sign-up page.
+- Sign-up fits one screen on desktop with no page scrollbars; the background grid lines are gone there.
+- Settings: section navigation, café profile with a live preview, margin targets with a live band bar and a worked example, account and usage cards, and a delete button that stays disabled until the café name is typed.
+- One layout rhythm everywhere (`.wrap`: 1200 px max, 20/32/40 px gutters; `.section`: 88/120 px vertical); sticky action bars use the same gutters (`.bleed`).
+
 ### Motion rules (v2)
 
 | Use | Timing |
