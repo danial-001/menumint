@@ -1,5 +1,6 @@
 'use client';
 
+import { useHydrated } from '@/lib/use-hydrated';
 import { useActionState, useState } from 'react';
 import { authenticate } from '@/app/actions';
 import type { FormState } from '@/domain/errors';
@@ -7,6 +8,7 @@ import { Field, FormMessage, SubmitButton } from './form';
 
 export function AuthPanel({ initial = 'signup' }: { initial?: 'signin' | 'signup' }) {
   const [mode, setMode] = useState(initial);
+  const hydrated = useHydrated();
   const [signupState, signup] = useActionState<FormState, FormData>(authenticate.bind(null, 'signup'), {});
   const [signinState, signin] = useActionState<FormState, FormData>(authenticate.bind(null, 'signin'), {});
   const tab = (value: 'signin' | 'signup', label: string) => (
@@ -17,7 +19,7 @@ export function AuthPanel({ initial = 'signup' }: { initial?: 'signin' | 'signup
   const f = signupState.fields ?? {};
   const g = signinState.fields ?? {};
   return (
-    <div className="card p-6 shadow-[var(--shadow-card)] sm:p-8">
+    <div className="card p-6 shadow-[var(--shadow-card)] sm:p-8" data-hydrated={hydrated}>
       <div role="tablist" aria-label="Account" className="flex gap-1 rounded-[10px] bg-cream p-1">
         {tab('signup', 'Create your café')}
         {tab('signin', 'Sign in')}

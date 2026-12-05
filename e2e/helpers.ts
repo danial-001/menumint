@@ -30,5 +30,6 @@ export async function expectNoHorizontalScroll(page: Page) {
 /** Client forms are controlled by React; wait for hydration before typing. */
 export async function gotoReady(page: Page, path: string) {
   await page.goto(path);
-  await page.waitForLoadState('networkidle');
+  await page.locator('html[data-hydrated="1"]').waitFor({ state: 'attached' });
+  await expect(page.locator('[data-hydrated="false"]')).toHaveCount(0);
 }

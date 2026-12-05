@@ -8,7 +8,7 @@ export function PageHeader({ title, description, back, actions, eyebrow }: { tit
         {back && <Link href={back.href} className="mb-2 inline-flex items-center gap-1 text-[14px] font-medium text-mocha hover:text-espresso"><ChevronLeft size={16} aria-hidden />{back.label}</Link>}
         {eyebrow && <p className="eyebrow mb-2">{eyebrow}</p>}
         <h1 className="display text-[30px] leading-tight sm:text-[34px]">{title}</h1>
-        {description && <p className="mt-1.5 max-w-[680px] text-[16px] text-mocha">{description}</p>}
+        {description && <p className="mt-1.5 max-w-[680px] text-[16px] text-mocha [overflow-wrap:anywhere]">{description}</p>}
       </div>
       {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
     </header>

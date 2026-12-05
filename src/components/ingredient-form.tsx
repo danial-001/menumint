@@ -1,5 +1,6 @@
 'use client';
 
+import { useHydrated } from '@/lib/use-hydrated';
 import { useActionState, useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Trash2 } from 'lucide-react';
@@ -18,6 +19,7 @@ export interface IngredientValue {
 
 export function IngredientForm({ ingredient, categories, currency }: { ingredient: IngredientValue | null; categories: string[]; currency: Currency }) {
   const router = useRouter();
+  const hydrated = useHydrated();
   const [state, action] = useActionState<FormState, FormData>(saveIngredientAction.bind(null, ingredient?.id ?? null), {});
   const [delState, del] = useActionState<FormState>(deleteIngredientAction.bind(null, ingredient?.id ?? ''), {});
   const [confirm, setConfirm] = useState(false);
@@ -41,7 +43,7 @@ export function IngredientForm({ ingredient, categories, currency }: { ingredien
   }, [price, size, unit, currency]);
 
   return (
-    <form action={action} className="grid gap-5" noValidate>
+    <form data-hydrated={hydrated} action={action} className="grid gap-5" noValidate>
       <Field label="Name" name="name" error={f.name}><input id="name" name="name" className="input" defaultValue={ingredient?.name} required autoFocus aria-invalid={!!f.name} /></Field>
       <Field label="Category" name="category" error={f.category} hint="Used to group the list.">
         <input id="category" name="category" className="input" list="categories" defaultValue={ingredient?.category ?? ''} required aria-invalid={!!f.category} />

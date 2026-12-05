@@ -1,5 +1,6 @@
 'use client';
 
+import { useHydrated } from '@/lib/use-hydrated';
 import { useActionState, useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, ChevronDown, Plus, Trash2, X } from 'lucide-react';
@@ -16,6 +17,7 @@ export function MenuEditor({ menu, dishes, currency, appUrl, published }: {
   menu: { id: string; title: string; subtitle: string; slug: string; sections: { title: string; dishes: string[] }[] };
   dishes: { id: string; name: string; price: string }[]; currency: Currency; appUrl: string; published: boolean;
 }) {
+  const hydrated = useHydrated();
   const [state, action] = useActionState<FormState, FormData>(saveMenuAction.bind(null, menu.id), {});
   const [delState, del] = useActionState<FormState>(deleteMenuAction.bind(null, menu.id), {});
   const [title, setTitle] = useState(menu.title);
@@ -31,7 +33,7 @@ export function MenuEditor({ menu, dishes, currency, appUrl, published }: {
   const payload = JSON.stringify({ title, subtitle, slug, sections: sections.map(({ title: t, dishes: ds }) => ({ title: t, dishes: ds })) });
 
   return (
-    <form action={action} className="grid gap-6" noValidate>
+    <form data-hydrated={hydrated} action={action} className="grid gap-6" noValidate>
       <input type="hidden" name="payload" value={payload} />
       <section className="card grid gap-5 p-6 md:grid-cols-2" aria-label="Menu details">
         <Field label="Menu name" name="m-title" error={f.title}><input id="m-title" className="input" value={title} onChange={(e) => setTitle(e.target.value)} aria-invalid={!!f.title} /></Field>
@@ -94,7 +96,7 @@ export function MenuEditor({ menu, dishes, currency, appUrl, published }: {
 
       <button type="button" className="btn btn-secondary justify-self-start" onClick={() => setSections((all) => [...all, { key: k(), title: '', dishes: [] }])}><Plus size={18} aria-hidden />Add section</button>
 
-      <div className="sticky bottom-0 z-10 -mx-4 flex flex-wrap items-center justify-between gap-3 border-t border-oat-200 bg-cream/95 px-4 py-3 backdrop-blur-sm sm:-mx-8 sm:px-8">
+      <div className="sticky bottom-0 z-10 -mx-4 flex flex-wrap items-center justify-between gap-3 border-t border-oat-200 bg-cream px-4 py-3 sm:-mx-8 sm:px-8">
         <div className="flex items-center gap-2">
           {!published && (confirm
             ? <><button type="submit" formAction={del} className="btn btn-danger btn-sm">Delete menu</button><button type="button" className="btn btn-ghost btn-sm" onClick={() => setConfirm(false)}>Keep</button></>

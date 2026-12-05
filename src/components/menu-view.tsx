@@ -57,7 +57,7 @@ export function MenuView({ snapshot, versionNo, publishedAt, avoid: initialAvoid
         {!isLive && <p className="notice notice-attention mt-4">You’re viewing version {versionNo}, an older version of this menu. <a className="font-semibold underline" href={`/m/${snapshot.menu.slug}`}>See the current menu</a></p>}
       </header>
 
-      <div className="sticky top-0 z-10 border-b border-oat-200 bg-cream/95 backdrop-blur-sm">
+      <div className="sticky top-0 z-10 border-b border-oat-200 bg-cream">
         <nav aria-label="Menu sections" className="flex gap-2 overflow-x-auto px-5 py-3 sm:px-8 [scrollbar-width:none]">
           {snapshot.sections.map((s, i) => (
             <a key={s.id} href={`#${sectionId(s.title, i)}`} className="inline-flex min-h-[40px] shrink-0 items-center rounded-full border border-oat-400 bg-paper px-4 text-[14px] font-semibold hover:border-espresso">{s.title}</a>

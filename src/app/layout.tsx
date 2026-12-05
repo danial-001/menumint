@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Fraunces, Geist, Geist_Mono } from 'next/font/google';
+import { HydrationMark } from '@/components/hydration-mark';
 import { env } from '@/lib/env';
 import './globals.css';
 
@@ -21,7 +22,10 @@ export const viewport: Viewport = { themeColor: '#FBF6EE', width: 'device-width'
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${fraunces.variable} ${geist.variable} ${geistMono.variable}`}>
-      <body className="min-h-dvh bg-cream text-espresso">{children}</body>
+      <body className="min-h-dvh bg-cream text-espresso">
+        {children}
+        <HydrationMark />
+      </body>
     </html>
   );
 }

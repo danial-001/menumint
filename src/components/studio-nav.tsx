@@ -64,7 +64,7 @@ export function StudioNav({ cafe, name, pending }: { cafe: string; name: string;
         </div>
         <Footer cafe={cafe} name={name} />
       </aside>
-      <div className="sticky top-0 z-30 flex items-center justify-between border-b border-oat-200 bg-cream/95 px-4 py-3 backdrop-blur-sm lg:hidden">
+      <div className="sticky top-0 z-30 flex items-center justify-between border-b border-oat-200 bg-cream px-4 py-3 lg:hidden">
         <Link href="/studio" aria-label="MenuMint studio home"><Wordmark size={18} /></Link>
         <button className="btn btn-ghost btn-icon" aria-expanded={open} aria-controls="mobile-nav" onClick={() => setOpen(!open)}>
           {open ? <X size={20} aria-hidden /> : <MenuIcon size={20} aria-hidden />}<span className="sr-only">{open ? 'Close menu' : 'Open menu'}</span>

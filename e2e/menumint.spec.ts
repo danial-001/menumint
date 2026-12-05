@@ -12,7 +12,7 @@ test('owner reviews an allergen change, publishes, and guests see it only after 
   await page.getByRole('link', { name: 'Menus' }).first().click();
   const slug = (await page.getByText(/^\/m\//).first().textContent())!.replace('/m/', '').trim();
   const guest = await page.context().newPage();
-  await guest.goto(`/m/${slug}`);
+  await gotoReady(guest, `/m/${slug}`);
   const bread = guest.getByRole('listitem').filter({ has: guest.getByRole('heading', { name: 'Banana bread' }) });
   await expect(bread.getByText('Contains cereals containing gluten, eggs and milk.')).toBeAttached();
   await expect(guest.getByText(/Version 1 · Updated/)).toBeVisible();
@@ -33,6 +33,7 @@ test('owner reviews an allergen change, publishes, and guests see it only after 
   await expect(page.getByText('Version 2 is live.')).toBeVisible();
 
   await guest.reload();
+  await guest.locator('html[data-hydrated="1"]').waitFor({ state: 'attached' });
   await expect(guest.getByText(/Version 2 · Updated/)).toBeVisible();
   await expect(bread.getByText('Contains cereals containing gluten, eggs, milk and tree nuts.')).toBeAttached();
   // Guest filter: hide tree nuts instantly, URL kept in sync.
@@ -144,7 +145,7 @@ test('studio pages fit a phone and keep security headers', async ({ browser }) =
   const page = await context.newPage();
   await signUp(page);
   for (const path of ['/studio', '/studio/ingredients', '/studio/recipes', '/studio/menus', '/studio/settings']) {
-    await page.goto(path);
+    await gotoReady(page, path);
     await expectNoHorizontalScroll(page);
   }
   await page.getByRole('button', { name: 'Open menu' }).click();

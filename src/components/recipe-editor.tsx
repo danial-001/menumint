@@ -1,5 +1,6 @@
 'use client';
 
+import { useHydrated } from '@/lib/use-hydrated';
 import { useActionState, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { ChevronDown, CircleAlert, Plus, Trash2, X } from 'lucide-react';
@@ -26,6 +27,7 @@ export function RecipeEditor({ recipe, kind: initialKind, ingredients, recipes, 
   thresholds: { healthyFrom: string; thinFrom: string }; cafeName: string; onMenus: string[];
 }) {
   const id = recipe?.id ?? '00000000-0000-4000-8000-000000000000';
+  const hydrated = useHydrated();
   const [state, action] = useActionState<FormState, FormData>(saveRecipeAction.bind(null, recipe?.id ?? null), {});
   const [delState, del] = useActionState<FormState>(deleteRecipeAction.bind(null, recipe?.id ?? ''), {});
   const [confirmDelete, setConfirmDelete] = useState(false);
@@ -100,7 +102,7 @@ export function RecipeEditor({ recipe, kind: initialKind, ingredients, recipes, 
   };
 
   return (
-    <form action={action} className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_400px]" noValidate>
+    <form data-hydrated={hydrated} action={action} className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_400px]" noValidate>
       <input type="hidden" name="payload" value={payload} />
       <div className="grid min-w-0 content-start gap-6">
         <section className="card grid gap-5 p-6" aria-labelledby="basics-h">
@@ -246,7 +248,7 @@ export function RecipeEditor({ recipe, kind: initialKind, ingredients, recipes, 
         )}
       </aside>
 
-      <div className="sticky bottom-0 z-10 -mx-4 flex flex-wrap items-center justify-between gap-3 border-t border-oat-200 bg-cream/95 px-4 py-3 backdrop-blur-sm sm:-mx-8 sm:px-8 xl:col-span-2">
+      <div className="sticky bottom-0 z-10 -mx-4 flex flex-wrap items-center justify-between gap-3 border-t border-oat-200 bg-cream px-4 py-3 sm:-mx-8 sm:px-8 xl:col-span-2">
         <div className="flex items-center gap-2">
           {recipe && (confirmDelete ? (
             <>
