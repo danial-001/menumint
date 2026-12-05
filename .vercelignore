@@ -1,0 +1,10 @@
+.data/
+.env*
+test-results/
+playwright-report/
+coverage/
+docs/
+e2e/
+tests/
+node_modules/
+.next/
