@@ -139,9 +139,13 @@ test('guest menu works without JavaScript, on a 320 px phone', async ({ browser 
 });
 
 test('studio pages fit a phone and keep security headers', async ({ browser }) => {
-  const anon = await browser.newPage();
+  const anonContext = await browser.newContext();
+  const anon = await anonContext.newPage();
+  await gotoReady(anon, '/');
+  await expect(anon.getByRole('heading', { level: 1, name: /Every dish costed/ })).toBeVisible();
+  await expectAccessible(anon);
   const response = await anon.goto('/studio');
-  await expect(anon).toHaveURL(/\/\?signin=1/);
+  await expect(anon).toHaveURL(/\/start\?signin=1/);
   expect(response!.headers()['content-security-policy']).toContain("frame-ancestors 'none'");
   const context = await browser.newContext({ viewport: { width: 375, height: 812 } });
   const page = await context.newPage();

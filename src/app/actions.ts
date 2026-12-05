@@ -160,5 +160,5 @@ export async function deleteCafeAction(_state: FormState, form: FormData): Promi
     return errorState(error);
   }
   (await cookies()).delete(sessionCookie);
-  redirect('/?deleted=1');
+  redirect('/start?deleted=1');
 }

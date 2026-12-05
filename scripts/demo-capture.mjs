@@ -6,7 +6,7 @@ import { promisify } from 'node:util';
 const run = promisify(execFile);
 const ffmpeg = process.env.FFMPEG ?? 'ffmpeg';
 const clock = () => Date.now() / 1000;
-const espresso = '#2E211A';
+const espresso = '#16100C';
 const foam = '#8FD9BD';
 const silent = ['-hide_banner', '-loglevel', 'error', '-y'];
 export const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -58,7 +58,7 @@ export async function setUpCursor(context) {
         ripple.className = 'recording-ripple';
         ripple.style.left = `${clientX}px`;
         ripple.style.top = `${clientY}px`;
-        document.body.append(ripple);
+        (document.getElementById('recording-cursor')?.parentElement ?? document.body).append(ripple);
         ripple.addEventListener('animationend', () => ripple.remove(), { once: true });
       });
     }, { once: true });
@@ -195,34 +195,36 @@ export async function encodeScene({ pages, work, key, duration, viewport, graphi
     `[${index}:v]fps=60,scale=${picture.width}:${picture.height}:flags=lanczos:in_range=pc:out_range=tv,setsar=1,format=yuv420p[p${index}]`);
   let source = 'p0';
   if (frame) {
-    chains.push(`[p0]pad=${width}:${height}:${frame.x}:${frame.y}:0x2e211a[framed]`);
+    chains.push(`[p0]pad=${width}:${height}:${frame.x}:${frame.y}:0x16100c[framed]`);
     source = 'framed';
   } else if (split) {
     const layout = portrait ? '0_46|0_712' : `0_46|${pane.width}_46`;
-    const divider = portrait ? '' : `,drawbox=x=${pane.width - 1}:y=0:w=2:h=ih:color=0x2e211a:t=fill`;
-    chains.push(`[p0][p1]xstack=inputs=2:layout=${layout}:fill=0x2e211a,pad=${width}:${height}:0:0:0x2e211a${divider}[split]`);
+    const divider = portrait ? '' : `,drawbox=x=${pane.width - 1}:y=0:w=2:h=ih:color=0x16100c:t=fill`;
+    chains.push(`[p0][p1]xstack=inputs=2:layout=${layout}:fill=0x16100c,pad=${width}:${height}:0:0:0x16100c${divider}[split]`);
     source = 'split';
   }
   if (caption) {
     const overlayFile = join(work, `${key}-caption.png`);
     const labels = split ? `<div class="label agency">Sara’s studio</div><div class="label client">A guest’s phone</div>` : '';
-    await graphics(graphic, font, viewport, `${frame?.header ?? labels}<div class="caption">${caption}</div>`, `
-      .caption{position:absolute;left:64px;bottom:66px;max-width:calc(100% - 128px);padding:15px 24px 16px 31px;
-        background:${espresso};border-radius:16px;font-size:${portrait ? 30 : 33}px;box-shadow:0 8px 28px #2e211a3a}
-      .caption::before{content:"";position:absolute;left:12px;top:12px;bottom:12px;width:5px;border-radius:3px;background:${foam}}
-      .label{position:absolute;top:8px;left:64px;font-size:24px;color:#fff}
+    const [step, text] = caption.includes(' | ') ? caption.split(' | ') : [null, caption];
+    await graphics(graphic, font, viewport, `${frame?.header ?? labels}<div class="caption">${step ? `<span class="step">${step}</span>` : ''}<span>${text}</span></div>`, `
+      .caption{position:absolute;left:50%;transform:translateX(-50%);bottom:54px;max-width:calc(100% - 160px);display:flex;align-items:center;gap:18px;
+        padding:14px 30px 15px 14px;background:linear-gradient(180deg,#2A1F18f2,#16100Cf5);border:1.5px solid #8FD9BD40;border-radius:999px;
+        font:500 ${portrait ? 28 : 30}px/1.3 system-ui,'Segoe UI',sans-serif;color:#FBF6EE;white-space:nowrap;box-shadow:0 18px 50px #00000059,0 0 0 1px #ffffff10 inset}
+      .caption .step{font:700 20px/1 system-ui,sans-serif;letter-spacing:.08em;color:#16100C;background:linear-gradient(135deg,#8FD9BD,#1F9E78);border-radius:999px;padding:10px 16px}
+      .label{position:absolute;top:8px;left:64px;font:600 22px/1.4 system-ui,sans-serif;color:#C9B8A3;letter-spacing:.04em}
       .client{top:${portrait ? 674 : 8}px;left:${portrait ? 64 : pane.width + 64}px}
       ${frame?.styles ?? ''}
     `);
     await graphic.screenshot({ path: overlayFile, omitBackground: true });
     args.push('-loop', '1', '-framerate', '60', '-i', overlayFile);
-    chains.push(`[${inputs.length}:v]format=rgba,fade=t=in:st=0:d=0.20:alpha=1,fade=t=out:st=${duration - 0.20}:d=0.20:alpha=1[legend]`);
-    chains.push(`[${source}][legend]overlay=shortest=1[captioned]`);
+    chains.push(`[${inputs.length}:v]format=rgba,fade=t=in:st=0.15:d=0.35:alpha=1,fade=t=out:st=${duration - 0.3}:d=0.3:alpha=1[legend]`);
+    chains.push(`[${source}][legend]overlay=x=0:y='if(lt(t,0.5),36*pow(1-max(0,t-0.15)/0.35,3),0)':shortest=1[captioned]`);
     source = 'captioned';
   }
   if (last) {
     args.push('-loop', '1', '-framerate', '60', '-i', last);
-    chains.push(`[${inputs.length + Number(Boolean(caption))}:v]format=rgba,fade=t=out:st=0:d=0.15:alpha=1[prior]`);
+    chains.push(`[${inputs.length + Number(Boolean(caption))}:v]format=rgba,fade=t=out:st=0:d=0.4:alpha=1[prior]`);
     chains.push(`[${source}][prior]overlay=shortest=1[transition]`);
     source = 'transition';
   }
@@ -239,4 +241,50 @@ export async function joinScenes(work, clips, output) {
   const manifest = join(work, 'scenes.txt');
   await writeFile(manifest, clips.map((path) => `file '${path.replaceAll('\\', '/').replaceAll("'", "'\\''")}'`).join('\n') + '\n');
   await run(ffmpeg, [...silent, '-f', 'concat', '-safe', '0', '-i', manifest, '-c', 'copy', '-movflags', '+faststart', output]);
+}
+
+/** A slow camera push towards a region of the page, like an editor's zoom. The cursor stays outside the zoomed layer. */
+export async function zoomTo(page, locator, scale = 1.4, ms = 1000) {
+  await locator.scrollIntoViewIfNeeded();
+  const box = await locator.boundingBox();
+  await page.evaluate(({ box, scale, ms }) => {
+    const b = document.body;
+    const vw = innerWidth, vh = innerHeight;
+    const cx = box.x + box.width / 2, cy = box.y + box.height / 2;
+    // Translate so the target's centre lands in the viewport centre, clamped so no empty edge shows.
+    const tx = Math.min(0, Math.max(vw - vw * scale, vw / 2 - cx * scale));
+    const ty = Math.min(0, Math.max(vh - vh * scale, vh / 2 - cy * scale));
+    const cur = document.getElementById('recording-cursor'); if (cur) document.documentElement.append(cur);
+    document.documentElement.style.overflow = 'hidden';
+    b.style.transformOrigin = `0 ${scrollY}px`;
+    b.style.transition = `transform ${ms}ms cubic-bezier(.45,0,.2,1)`;
+    b.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
+  }, { box, scale, ms });
+  await pause(ms + 50);
+}
+
+export async function zoomOut(page, ms = 800) {
+  await page.evaluate((ms) => {
+    const b = document.body;
+    b.style.transition = `transform ${ms}ms cubic-bezier(.45,0,.2,1)`;
+    b.style.transform = '';
+    setTimeout(() => { const cur = document.getElementById('recording-cursor'); if (cur) document.body.append(cur); document.documentElement.style.overflow = ''; b.style.transition = ''; b.style.transformOrigin = ''; }, ms);
+  }, ms);
+  await pause(ms + 50);
+}
+
+/** Smooth scroll by a distance, eased, so recordings never jump. */
+export async function glide(page, dy, ms = 1200) {
+  await page.evaluate(async ({ dy, ms }) => {
+    const start = scrollY, t0 = performance.now();
+    await new Promise((done) => {
+      const step = (now) => {
+        const t = Math.min(1, (now - t0) / ms);
+        const e = t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
+        scrollTo(0, start + dy * e);
+        if (t < 1) requestAnimationFrame(step); else done();
+      };
+      requestAnimationFrame(step);
+    });
+  }, { dy, ms });
 }

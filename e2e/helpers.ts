@@ -6,7 +6,7 @@ export const TEST_PASSWORD = 'Corner-Bean-e2e-2026';
 
 export async function signUp(page: Page, { example = true, cafe = 'Corner Bean Café' } = {}) {
   const email = `sara.${Date.now()}.${Math.random().toString(36).slice(2, 8)}@cornerbean.test`;
-  await gotoReady(page, '/');
+  await gotoReady(page, '/start');
   await page.getByLabel('Your name').fill('Sara Malik');
   await page.getByLabel('Café name').fill(cafe);
   await page.locator('#su-email').fill(email);
@@ -21,6 +21,7 @@ export async function expectAccessible(page: Page) {
   // axe-core destabilises Firefox's content process on Linux CI (signal 11 on the next interaction).
   // Accessibility is asserted in Chromium and WebKit; Firefox still runs every journey.
   if (page.context().browser()?.browserType().name() === 'firefox') return;
+  await settleAnimations(page);
   const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
   expect(results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).slice(0, 3).join(' | ')}`)).toEqual([]);
 }
@@ -35,4 +36,11 @@ export async function gotoReady(page: Page, path: string) {
   await page.goto(path);
   await page.locator('html[data-hydrated="1"]').waitFor({ state: 'attached' });
   await expect(page.locator('[data-hydrated="false"]')).toHaveCount(0);
+}
+
+/** Entrance animations fade content in; let finite ones finish so contrast is measured on the final colours. */
+export async function settleAnimations(page: Page) {
+  await page.evaluate(() => Promise.all(document.getAnimations()
+    .filter((a) => a.effect?.getComputedTiming().iterations !== Infinity)
+    .map((a) => a.finished.catch(() => undefined))));
 }

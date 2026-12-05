@@ -2,7 +2,40 @@
 
 The identity, palette, type and component rules are in [`brand/brand-guidelines.md`](brand/brand-guidelines.md), and the exact values are in [`brand/tokens.json`](brand/tokens.json). The approved board is [`brand/menumint-brand-board.png`](brand/menumint-brand-board.png). This file covers what the research added and how each screen is built.
 
-## Research that shaped it (2026-12-05)
+## v2 redesign (2026-12-05, same day)
+
+The first release looked correct but flat: beige cards on beige, a sign-up form as the home page, no movement. v2 keeps every token and rule from v1 and adds a second, darker register plus motion that explains the product.
+
+### Competitor and reference research
+
+| Source | What it showed | What v2 does |
+|---|---|---|
+| meez (recipe costing, market leader) | Dark gradient hero; the product itself (a recipe card with portion cost and allergen count) sits right under the headline | Dark "roast" hero with the real recipe editor under the headline |
+| Apicbase | Dashboard screenshot as the hero, warm yellow brand surface | Overview gets real charts (margin by dish) rather than only numbers |
+| Linear, Resend | Near-black hero, big serif or tight sans headline, soft light beams, product UI framed in glass | `glow-hero` (mint + saffron radial light), grid lines, grain, `glass-dark` window frames |
+| SaaS landing roundups 2026 (SaaSFrame, Webflow, Magic UI) | "Product in the hero" is now the norm; static screenshots read as a product sitting still | The hero runs a live loop: milk rises → line re-costs → margin ring moves → version 2 publishes to a phone |
+| Claude Code skills: Anthropic `frontend-design`, `ui-ux-pro-max`, motion skills (`web-motion-design`, `emilkowalski-motion`) | Commit to one aesthetic; motion must mean something; respect reduced motion | Warm editorial + dark roast; every animation shows a cause and effect (a cost changing, a chip appearing, a version going live) |
+
+### What changed
+
+- **Landing page** (`/`): sticky dark nav; hero with italic gradient line and the live demo; facts strip; three-step "How it works"; a bento of animated visuals (allergen trace diagram with flowing edges, margin bars, review diff, version timeline); an "Under the hood" section showing the real Postgres error; a final call to action. Sign-up moved to `/start`, a split page with a dark brand panel.
+- **Studio shell**: dark roast sidebar with a spring-animated active pill (Motion `layoutId`), café avatar, and a page-enter animation on every navigation.
+- **Overview**: count-up KPI tiles, segmented margin bar, a "margin by dish" bar chart with the healthy line, price changes with percentage change, and a dark "Your menus" card with links to the live menu and QR.
+- **Recipe editor**: dark live-result card with a margin ring, a "where the cost goes" share bar, values that bump when they change, and allergen provenance as a small timeline.
+- **Guest menu**: dark header with a pulsing "Live · v2" badge, a scroll-spy section bar, dotted price leaders, dish counts per section. On desktop the menu floats as a sheet over the dark canvas.
+
+### Motion rules (v2)
+
+| Use | Timing |
+|---|---|
+| Value changes (cost, margin) | 450 ms bump; ring and bars tween 700–900 ms |
+| Entrances (cards, rows, chips) | 320–700 ms rise, staggered 45–120 ms |
+| Scroll reveal | Only content that starts below the fold is hidden, so the first screen never flashes and no-JS shows everything |
+| Ambient (hero loop, floating phone, flowing edges, live dot) | Loops; all stop under `prefers-reduced-motion` |
+
+With reduced motion, every movement becomes a short fade, loops stop, and the hero shows its "after" state. End-to-end tests wait for finite animations to finish before measuring contrast.
+
+## Research that shaped v1 (2026-12-05)
 
 | Source | What we took |
 |---|---|
@@ -21,7 +54,7 @@ The identity, palette, type and component rules are in [`brand/brand-guidelines.
 
 ## App shell
 
-A 248 px left sidebar on cream with the logo, café name and nav (Overview, Ingredients, Recipes, Menus, Settings), Lucide icons and a mint-700 active marker. The top bar holds the page title in Fraunces and a context action. Below 1024 px the sidebar becomes a top bar with a menu sheet. The content area has a max width of 1280 px and 32 px gutters.
+(v1; v2 moved the sidebar to the dark roast surface, 256 px.) A 248 px left sidebar on cream with the logo, café name and nav (Overview, Ingredients, Recipes, Menus, Settings), Lucide icons and a mint-700 active marker. The top bar holds the page title in Fraunces and a context action. Below 1024 px the sidebar becomes a top bar with a menu sheet. The content area has a max width of 1280 px and 32 px gutters.
 
 ## States
 

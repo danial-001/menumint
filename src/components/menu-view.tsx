@@ -12,9 +12,10 @@ import { Mark } from './brand';
 export function DishRow({ dish, currency }: { dish: Pick<SnapshotDish, 'name' | 'description' | 'price' | 'allergens' | 'mayContain'>; currency: Currency }) {
   return (
     <div className="py-4">
-      <div className="flex items-baseline justify-between gap-4">
+      <div className="flex items-baseline gap-3">
         <h3 className="display text-[19px] leading-snug">{dish.name}</h3>
-        <p className="shrink-0 font-semibold">
+        <span className="min-w-4 flex-1 translate-y-[-4px] border-b-2 border-dotted border-oat-200" aria-hidden />
+        <p className="shrink-0 font-mono text-[15px] font-semibold">
           <span className="sr-only">Price: </span>{formatMoney(dish.price, currency)}
         </p>
       </div>
@@ -45,22 +46,37 @@ export function MenuView({ snapshot, versionNo, publishedAt, avoid: initialAvoid
   const visible = (dish: SnapshotDish) => !dish.allergens.some((a) => avoid.includes(a)) && !dish.mayContain.some((a) => avoid.includes(a));
   const hiddenCount = snapshot.sections.reduce((n, s) => n + s.dishes.filter((d) => !visible(d)).length, 0);
   const date = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(publishedAt));
+  const [active, setActive] = useState(0);
+  useEffect(() => {
+    if (embedded) return;
+    const nodes = snapshot.sections.map((s, i) => document.getElementById(sectionId(s.title, i))).filter(Boolean) as HTMLElement[];
+    const io = new IntersectionObserver((entries) => {
+      const top = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+      if (top) setActive(nodes.indexOf(top.target as HTMLElement));
+    }, { rootMargin: '-20% 0px -65% 0px' });
+    nodes.forEach((n) => io.observe(n));
+    return () => io.disconnect();
+  }, [snapshot, embedded]);
   const toggle = (id: string) => setAvoid((list) => (list.includes(id) ? list.filter((x) => x !== id) : [...list, id]));
 
   return (
-    <div className={embedded ? 'bg-cream' : 'mx-auto min-h-dvh max-w-[640px] bg-cream sm:my-6 sm:min-h-0 sm:overflow-hidden sm:rounded-[28px] sm:shadow-[var(--shadow-lift)]'}>
-      <header className="bg-espresso px-5 pb-6 pt-7 text-cream sm:px-8">
-        <p className="flex items-center gap-2 text-[13px] text-foam"><Mark size={18} />Menu</p>
-        <h1 className="display mt-3 text-[34px] leading-[1.05]">{snapshot.cafe.name}</h1>
-        <p className="mt-2 font-semibold text-foam">{snapshot.menu.title}</p>
-        {snapshot.menu.subtitle && <p className="mt-0.5 text-[15px] text-cream/80">{snapshot.menu.subtitle}</p>}
+    <div className={embedded ? 'bg-cream' : 'mx-auto min-h-dvh max-w-[640px] bg-cream sm:my-10 sm:min-h-0 sm:overflow-clip sm:rounded-[30px] sm:shadow-[0_40px_100px_-30px_rgba(0,0,0,0.7),0_0_0_1px_rgba(251,246,238,0.08)]'}>
+      <header className="roast grain relative isolate overflow-hidden px-5 pb-7 pt-7 sm:px-8">
+        <div className="absolute inset-0 -z-10 bg-[radial-gradient(70%_90%_at_100%_0%,rgba(31,158,120,0.32),transparent_70%),radial-gradient(50%_60%_at_0%_100%,rgba(224,169,59,0.16),transparent_70%)]" aria-hidden />
+        <div className="flex items-center justify-between">
+          <p className="flex items-center gap-2 text-[13px] text-foam"><Mark size={18} />Menu</p>
+          {isLive && !embedded && <p className="inline-flex items-center gap-2 rounded-full border border-cream/15 bg-cream/[0.06] px-3 py-1 text-[12px] text-latte"><span className="pulse-dot size-1.5 rounded-full bg-foam text-foam" aria-hidden />Live · v{versionNo}</p>}
+        </div>
+        <h1 className="display mt-5 text-[38px] leading-[1.02] tracking-[-0.01em]">{snapshot.cafe.name}</h1>
+        <p className="mt-3 font-semibold text-foam">{snapshot.menu.title}</p>
+        {snapshot.menu.subtitle && <p className="mt-0.5 text-[15px] text-latte">{snapshot.menu.subtitle}</p>}
         {!isLive && <p className="notice notice-attention mt-4">You’re viewing version {versionNo}, an older version of this menu. <a className="font-semibold underline" href={`/m/${snapshot.menu.slug}`}>See the current menu</a></p>}
       </header>
 
-      <div className="sticky top-0 z-10 border-b border-oat-200 bg-cream">
+      <div className="sticky top-0 z-10 border-b border-oat-200 bg-cream/95">
         <nav aria-label="Menu sections" className="flex gap-2 overflow-x-auto px-5 py-3 sm:px-8 [scrollbar-width:none]">
           {snapshot.sections.map((s, i) => (
-            <a key={s.id} href={`#${sectionId(s.title, i)}`} className="inline-flex min-h-[40px] shrink-0 items-center rounded-full border border-oat-400 bg-paper px-4 text-[14px] font-semibold hover:border-espresso">{s.title}</a>
+            <a key={s.id} href={`#${sectionId(s.title, i)}`} aria-current={hydrated && active === i ? 'true' : undefined} className={`inline-flex min-h-[40px] shrink-0 items-center rounded-full border px-4 text-[14px] font-semibold transition-colors duration-300 ${hydrated && active === i ? 'border-roast-950 bg-roast-950 text-cream' : 'border-oat-400 bg-paper hover:border-espresso'}`}>{s.title}</a>
           ))}
         </nav>
       </div>
@@ -105,9 +121,9 @@ export function MenuView({ snapshot, versionNo, publishedAt, avoid: initialAvoid
           const shown = section.dishes.filter(visible);
           return (
             <section key={section.id} id={sectionId(section.title, i)} aria-labelledby={`${sectionId(section.title, i)}-h`} className="scroll-mt-20 pt-7">
-              <h2 id={`${sectionId(section.title, i)}-h`} className="display border-b border-oat-200 pb-2 text-[24px]">{section.title}</h2>
+              <h2 id={`${sectionId(section.title, i)}-h`} className="display flex items-baseline justify-between border-b-2 border-espresso pb-2 text-[26px]">{section.title}{' '}<span className="font-sans text-[13px] font-medium text-mocha">{shown.length} {shown.length === 1 ? 'dish' : 'dishes'}</span></h2>
               {shown.length ? (
-                <ul className="divide-y divide-oat-200">{shown.map((dish) => <li key={dish.recipeId}><DishRow dish={dish} currency={snapshot.currency} /></li>)}</ul>
+                <ul className="divide-y divide-oat-200">{shown.map((dish) => <li key={dish.recipeId} className="rise-in"><DishRow dish={dish} currency={snapshot.currency} /></li>)}</ul>
               ) : (
                 <p className="py-4 text-[15px] text-mocha">Nothing in {section.title.toLowerCase()} without {avoid.map((a) => allergenLabel(a).toLowerCase()).join(', ')}.</p>
               )}

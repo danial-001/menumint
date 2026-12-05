@@ -51,7 +51,7 @@ One Next.js app serves the owner's studio (`/studio`) and the public menu (`/m/[
 | Database | PostgreSQL (Neon, Singapore) with Drizzle ORM and SQL triggers |
 | Money | decimal.js and Postgres `numeric` |
 | Auth | Argon2id + JWT session cookie (jose) |
-| UI | Tailwind CSS 4, Radix Dialog, Lucide icons; Fraunces, Geist and Geist Mono |
+| UI | Tailwind CSS 4, Motion (animations), Radix Dialog, Lucide icons; Fraunces, Geist and Geist Mono |
 | QR | `qrcode`, rendered on the server |
 | Tests | Vitest, fast-check, Playwright, axe-core |
 | Hosting | Vercel + Neon |

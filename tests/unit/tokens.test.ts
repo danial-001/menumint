@@ -8,6 +8,7 @@ const cssName: Record<string, string> = {
   'espresso-900': 'espresso', 'mocha-600': 'mocha', 'cream-50': 'cream', paper: 'paper', 'oat-200': 'oat-200', 'oat-400': 'oat-400',
   'mint-50': 'mint-50', 'mint-500': 'mint-500', 'mint-700': 'mint-700', 'mint-900': 'mint-900', 'foam-300': 'foam',
   'saffron-50': 'saffron-50', 'saffron-800': 'saffron-800', 'tomato-50': 'tomato-50', 'tomato-700': 'tomato-700', 'tomato-800': 'tomato-800',
+  'roast-950': 'roast-950', 'roast-800': 'roast-800', 'roast-700': 'roast-700', 'latte-300': 'latte', 'saffron-400': 'saffron-400',
 };
 
 function luminance(hex: string) {

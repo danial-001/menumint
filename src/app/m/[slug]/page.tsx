@@ -16,7 +16,7 @@ export default async function PublicMenuPage({ params, searchParams }: Props) {
   const menu = await publicMenu((await params).slug);
   if (!menu) notFound();
   return (
-    <main>
+    <main className="min-h-dvh sm:bg-roast-950 sm:bg-[radial-gradient(60%_50%_at_50%_0%,rgba(31,158,120,0.22),transparent_70%)] sm:py-px">
       <MenuView snapshot={menu.snapshot} versionNo={menu.versionNo} publishedAt={menu.publishedAt.toISOString()} sha={menu.sha256} avoid={parseAvoid((await searchParams).avoid)} />
     </main>
   );

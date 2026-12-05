@@ -52,6 +52,18 @@ Exact values live in [`tokens.json`](tokens.json). All ratios below are computed
 | tomato-800 / tomato-50 | `#A33A26` / `#FBE7E2` | Errors, low margin | 5.53 |
 | tomato-700 | `#B33A26` | Destructive button | white on it 5.92 |
 
+**v2 additions: the roast register.** A second, dark surface for the landing hero, the studio sidebar, the live-result card and the guest menu header.
+
+| Token | Hex | Role | Contrast |
+|---|---|---|---|
+| roast-950 | `#16100C` | Dark canvas | cream on it 17.53 |
+| roast-800 | `#221813` | Raised dark surfaces | cream on it 16.16 |
+| roast-700 | `#3A2C22` | Hairlines on dark (decorative) | — |
+| latte-300 | `#C9B8A3` | Secondary text on dark | 9.76 on roast-950 |
+| saffron-400 | `#E0A93B` | Thin-margin bars, glow accent. Never text on light. | 8.90 on roast-950 |
+
+Light from the brand colours (mint and saffron radial glows, 16–35% opacity) is the only gradient allowed, plus the headline's cream → foam → saffron text gradient on dark.
+
 **Proportion:** about 70% cream and paper, 20% espresso and mocha, 10% mint. Saffron and tomato appear only when they carry meaning.
 
 **Rule: colour never carries meaning alone.** Every state is colour + icon + word.
@@ -108,7 +120,7 @@ No exclamation marks, no "Oops", no error codes in the UI. Money is written `$4.
 
 ## 10. Motion
 
-150–200 ms with `cubic-bezier(.2,.7,.2,1)`. When a cost changes, the number crossfades and its row tints for 600 ms. A new allergen chip scales in from 96%. With `prefers-reduced-motion`, there is no movement, only opacity.
+v2: see [design direction → Motion rules](../03-design.md#motion-rules-v2). Base: 150–200 ms with `cubic-bezier(.2,.7,.2,1)`. When a cost changes, the number crossfades and its row tints for 600 ms. A new allergen chip scales in from 96%. With `prefers-reduced-motion`, there is no movement, only opacity.
 
 ## 11. Accessibility commitments
 

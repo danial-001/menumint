@@ -15,6 +15,27 @@ import { AllergenIcon, AllergenList } from './allergen-chip';
 import { Field, FormMessage, SubmitButton } from './form';
 import { MarginBand } from './margin-band';
 import { DishRow } from './menu-view';
+import { LiveValue } from './motion';
+
+const SHARE_COLORS = ['#1F9E78', '#E0A93B', '#8FD9BD', '#C9B8A3', '#F08C78', '#157A5C', '#B07A12', '#75573F'];
+
+function MarginRing({ value, band, label }: { value: number; band: ReturnType<typeof marginBand>; label: string }) {
+  const r = 34;
+  const c = 2 * Math.PI * r;
+  const color = band === 'low' ? '#F08C78' : band === 'thin' ? '#E0A93B' : '#8FD9BD';
+  return (
+    <div className="relative grid size-[88px] shrink-0 place-items-center">
+      <svg viewBox="0 0 84 84" className="absolute inset-0 -rotate-90" aria-hidden>
+        <circle cx="42" cy="42" r={r} fill="none" stroke="rgba(251,246,238,0.1)" strokeWidth="8" />
+        <circle cx="42" cy="42" r={r} fill="none" stroke={color} strokeWidth="8" strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c * (1 - Math.max(0, Math.min(100, value)) / 100)} style={{ transition: 'stroke-dashoffset 700ms cubic-bezier(.2,.7,.2,1), stroke 300ms' }} />
+      </svg>
+      <div className="text-center">
+        <p className="text-[10px] uppercase tracking-wider text-latte">Margin</p>
+        <p className="text-[17px] font-semibold text-cream"><LiveValue text={label} /></p>
+      </div>
+    </div>
+  );
+}
 
 import type { EditorIngredient, EditorRecipe } from '@/lib/editor-data';
 type Line = { key: string; ingredientId: string | null; prepId: string | null; quantity: string; unit: Unit };
@@ -162,7 +183,7 @@ export function RecipeEditor({ recipe, kind: initialKind, ingredients, recipes, 
                     const c = costs[index];
                     const err = c.error ?? fields[`lines.${index}`];
                     return (
-                      <tr key={l.key} data-line className="align-top">
+                      <tr key={l.key} data-line className="rise-in align-top">
                         <td className="!pl-6">
                           <span className="font-medium">{sourceName(l)}</span>
                           {l.prepId && <span className="ml-2 rounded-full bg-mint-50 px-2 py-0.5 text-[12px] font-semibold text-mint-900">Prep</span>}
@@ -206,40 +227,57 @@ export function RecipeEditor({ recipe, kind: initialKind, ingredients, recipes, 
       </div>
 
       <aside className="grid content-start gap-4 xl:sticky xl:top-6 xl:self-start" aria-label="Live result">
-        <section className="card p-5" aria-live="polite" aria-atomic="false">
-          <h2 className="eyebrow">{kind === 'dish' ? 'Per serving' : 'Per batch'}</h2>
+        <section className="roast grain relative isolate overflow-hidden rounded-[var(--radius-card)] p-5" aria-live="polite" aria-atomic="false">
+          <div className="absolute inset-0 -z-10 bg-[radial-gradient(70%_70%_at_100%_0%,rgba(31,158,120,0.28),transparent_70%)]" aria-hidden />
+          <h2 className="text-[12px] font-semibold uppercase tracking-[0.12em] text-latte">{kind === 'dish' ? 'Per serving' : 'Per batch'}</h2>
           {kind === 'dish' ? (
-            <dl className="mt-3 grid grid-cols-3 gap-2">
-              <div className="rounded-[12px] bg-cream p-3"><dt className="text-[12px] text-mocha">Cost</dt><dd className="text-[22px] font-semibold">{hasErrors ? '—' : formatMoney(total, currency)}</dd></div>
-              <div className="rounded-[12px] bg-cream p-3"><dt className="text-[12px] text-mocha">Price</dt><dd className="text-[22px] font-semibold">{sellPrice && /^\d+(\.\d+)?$/.test(sellPrice) ? formatMoney(sellPrice, currency) : '—'}</dd></div>
-              <div className={`rounded-[12px] p-3 ${band ? `band-${band} !rounded-[12px]` : 'bg-cream'}`}><dt className="text-[12px]">Margin</dt><dd className="text-[22px] font-semibold">{formatPercent(margin)}</dd></div>
-            </dl>
+            <div className="mt-3 flex items-center gap-5">
+              <MarginRing value={margin ? Number(margin.toFixed(1)) : 0} band={band} label={formatPercent(margin)} />
+              <dl className="grid flex-1 gap-2">
+                <div className="flex items-baseline justify-between rounded-xl bg-cream/[0.06] px-3 py-2"><dt className="text-[12px] text-latte">Cost</dt><dd className="font-mono text-[20px] font-semibold text-cream"><LiveValue text={hasErrors ? '—' : formatMoney(total, currency)} /></dd></div>
+                <div className="flex items-baseline justify-between rounded-xl bg-cream/[0.06] px-3 py-2"><dt className="text-[12px] text-latte">Price</dt><dd className="font-mono text-[20px] font-semibold text-cream">{sellPrice && /^\d+(\.\d+)?$/.test(sellPrice) ? formatMoney(sellPrice, currency) : '—'}</dd></div>
+              </dl>
+            </div>
           ) : (
             <dl className="mt-3 grid grid-cols-2 gap-2">
-              <div className="rounded-[12px] bg-cream p-3"><dt className="text-[12px] text-mocha">Batch cost</dt><dd className="text-[22px] font-semibold">{hasErrors ? '—' : formatMoney(total, currency)}</dd></div>
-              <div className="rounded-[12px] bg-cream p-3"><dt className="text-[12px] text-mocha">Cost per unit</dt><dd className="text-[18px] font-semibold leading-[33px]">{perUnit ?? '—'}</dd></div>
+              <div className="rounded-xl bg-cream/[0.06] p-3"><dt className="text-[12px] text-latte">Batch cost</dt><dd className="font-mono text-[20px] font-semibold text-cream"><LiveValue text={hasErrors ? '—' : formatMoney(total, currency)} /></dd></div>
+              <div className="rounded-xl bg-cream/[0.06] p-3"><dt className="text-[12px] text-latte">Cost per unit</dt><dd className="font-mono text-[16px] font-semibold leading-[30px] text-cream"><LiveValue text={perUnit ?? '—'} /></dd></div>
             </dl>
           )}
-          {band && <p className="mt-3 flex items-center gap-2 text-[14px] text-mocha"><MarginBand band={band} />{band === 'healthy' ? 'Comfortably above your target.' : band === 'thin' ? 'Below your healthy target.' : 'Below your thin threshold.'}</p>}
-          {hasErrors && <p className="mt-3 text-[14px] font-medium text-tomato-800">Fix the highlighted lines to see the cost.</p>}
+          {band && <p className="mt-4 flex flex-wrap items-center gap-2 text-[14px] text-latte"><MarginBand band={band} />{band === 'healthy' ? 'Comfortably above your target.' : band === 'thin' ? 'Below your healthy target.' : 'Below your thin threshold.'}</p>}
+          {hasErrors && <p className="mt-3 text-[14px] font-medium text-[#F4A898]">Fix the highlighted lines to see the cost.</p>}
+          {!hasErrors && total.gt(0) && lines.length > 1 && (
+            <div className="mt-4 border-t border-roast-700 pt-4">
+              <p className="text-[12px] text-latte">Where the cost goes</p>
+              <div className="mt-2 flex h-2.5 gap-0.5 overflow-hidden rounded-full" aria-hidden>
+                {lines.map((l, i) => costs[i].cost && !costs[i].cost!.isZero() && <span key={l.key} className="h-full transition-[width] duration-500" style={{ width: `${costs[i].cost!.div(total).times(100).toNumber()}%`, background: SHARE_COLORS[i % SHARE_COLORS.length] }} />)}
+              </div>
+              <ul className="mt-2.5 grid gap-1 text-[12px]">
+                {lines.map((l, i) => costs[i].cost && !costs[i].cost!.isZero() && (
+                  <li key={l.key} className="flex items-center gap-2 text-latte"><span className="size-2 shrink-0 rounded-full" style={{ background: SHARE_COLORS[i % SHARE_COLORS.length] }} aria-hidden /><span className="truncate">{sourceName(l)}</span><span className="ml-auto font-mono text-cream">{costs[i].cost!.div(total).times(100).toFixed(0)}%</span></li>
+                ))}
+              </ul>
+            </div>
+          )}
         </section>
 
         <section className="card p-5">
           <h2 className="eyebrow">Allergens · from ingredients</h2>
           <div className="mt-3"><AllergenList contains={allergens.contains} mayContain={mayContain} /></div>
           {allergens.contains.length > 0 && (
-            <ul className="mt-3 grid gap-1 text-[13px] text-mocha">
-              {allergens.contains.map((a) => <li key={a}><span className="font-semibold text-espresso">{allergenLabel(a)}</span> from {allergens.sources.get(a)!.join(', ')}</li>)}
+            <ul className="relative mt-4 grid gap-2 pl-4 text-[13px] text-mocha">
+              <span className="absolute bottom-1.5 left-[3px] top-1.5 w-px bg-oat-200" aria-hidden />
+              {allergens.contains.map((a) => <li key={a} className="pop-in relative"><span className="absolute -left-4 top-[6px] size-[7px] rounded-full bg-saffron-400 ring-2 ring-paper" aria-hidden /><span className="font-semibold text-espresso">{allergenLabel(a)}</span> from {allergens.sources.get(a)!.join(', ')}</li>)}
             </ul>
           )}
         </section>
 
         {kind === 'dish' && (
-          <section aria-label="Guest preview" className="rounded-[24px] bg-mint-50 p-5">
+          <section aria-label="Guest preview" className="rounded-[24px] bg-[linear-gradient(160deg,var(--color-mint-50),#F3EBDD)] p-5">
             <p className="eyebrow !text-mint-900">What guests will see</p>
-            <div className="mx-auto mt-3 max-w-[300px] rounded-[34px] bg-[#1E1712] p-2.5 shadow-[var(--shadow-lift)]">
+            <div className="mx-auto mt-3 max-w-[300px] rounded-[34px] bg-roast-950 p-2.5 shadow-[0_30px_60px_-20px_rgba(22,16,12,.55),0_0_0_1px_rgba(22,16,12,.2)]">
               <div className="overflow-hidden rounded-[26px] bg-cream">
-                <div className="bg-espresso px-4 pb-3 pt-4"><p className="display text-[18px] text-cream">{cafeName}</p><p className="text-[11px] text-foam">After you publish</p></div>
+                <div className="bg-roast-950 px-4 pb-3 pt-4"><p className="display text-[18px] text-cream">{cafeName}</p><p className="text-[11px] text-foam">After you publish</p></div>
                 <div className="px-4"><DishRow currency={currency} dish={{ name: name || 'Dish name', description, price: sellPrice && /^\d+(\.\d+)?$/.test(sellPrice) ? sellPrice : '0', allergens: allergens.contains, mayContain }} /></div>
               </div>
             </div>
