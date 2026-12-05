@@ -6,7 +6,7 @@ Know what every dish earns. Restaurants enter what they pay for ingredients once
 
 **Live demo:** https://menumint-danialwajahat.vercel.app · **Part of:** The 50 Projects Challenge (Project 04/50)
 
-![MenuMint recipe editor](docs/launch/screenshot-recipe-editor.png)
+![MenuMint overview: a beef price rise flags four burgers, each with a suggested price](docs/launch/screenshot-overview.png)
 
 | Overview | Guest menu on a phone |
 |---|---|
